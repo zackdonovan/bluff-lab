@@ -1,0 +1,119 @@
+{
+  "format": "bluff-lab-linear-q-v1",
+  "rules": {
+    "players": 2,
+    "initialDice": 5,
+    "faces": 6,
+    "onesWild": false,
+    "bidOrder": "quantity-then-face",
+    "nextStarter": "loser"
+  },
+  "features": [
+    "bias",
+    "call",
+    "bid_truth_prior",
+    "own_support_fraction",
+    "bid_quantity_fraction",
+    "raise_fraction",
+    "own_dice_fraction",
+    "opponent_dice_fraction",
+    "dice_advantage",
+    "call_times_truth",
+    "call_times_advantage",
+    "bid_truth_squared"
+  ],
+  "weights": [
+    -0.4009138105898853,
+    0.29796109948654415,
+    0.023206779025678446,
+    0.1073975523209302,
+    0.19134763445439212,
+    -0.10368174124103065,
+    0.7442308229887371,
+    -0.11477289005747761,
+    0.8590037130461261,
+    -0.438337138763671,
+    -0.24796360468263612,
+    0.25240840436906076
+  ],
+  "training": {
+    "algorithm": "damped ridge Monte Carlo policy iteration",
+    "objective": "final match win (+1), loss (-1)",
+    "episodes": 6000,
+    "seed": 20261118,
+    "opponents": [
+      "random",
+      "balanced",
+      "cautious",
+      "aggressive"
+    ],
+    "epochs": [
+      {
+        "epoch": 0,
+        "matches": 500,
+        "exploration_win_rate": 0.436
+      },
+      {
+        "epoch": 1,
+        "matches": 500,
+        "exploration_win_rate": 0.55
+      },
+      {
+        "epoch": 2,
+        "matches": 500,
+        "exploration_win_rate": 0.62
+      },
+      {
+        "epoch": 3,
+        "matches": 500,
+        "exploration_win_rate": 0.648
+      },
+      {
+        "epoch": 4,
+        "matches": 500,
+        "exploration_win_rate": 0.692
+      },
+      {
+        "epoch": 5,
+        "matches": 500,
+        "exploration_win_rate": 0.73
+      },
+      {
+        "epoch": 6,
+        "matches": 500,
+        "exploration_win_rate": 0.838
+      },
+      {
+        "epoch": 7,
+        "matches": 500,
+        "exploration_win_rate": 0.844
+      },
+      {
+        "epoch": 8,
+        "matches": 500,
+        "exploration_win_rate": 0.854
+      },
+      {
+        "epoch": 9,
+        "matches": 500,
+        "exploration_win_rate": 0.916
+      },
+      {
+        "epoch": 10,
+        "matches": 500,
+        "exploration_win_rate": 0.902
+      },
+      {
+        "epoch": 11,
+        "matches": 500,
+        "exploration_win_rate": 0.802
+      }
+    ]
+  },
+  "limitations": [
+    "observation-only, no opponent dice",
+    "binomial features ignore strategic information in bid history",
+    "linear approximate policy; no equilibrium or human-strength claim",
+    "persona baselines are hand-coded, not learned personalities"
+  ]
+}

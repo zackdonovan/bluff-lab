@@ -1,0 +1,91 @@
+/** Local simulation learning. No network, wagers, hidden-hand policy input, or neural-network claim. */
+import {rng,createGame,observe,applyAction,nextRound,legalActions,chooseAction,probability} from './engine.js';
+import {trainedAction,policyFeatures} from './inference.mjs';
+export const TRAINING_STYLES=['balanced','pressure','skeptical'];
+export function validatePolicy(model){
+ if(model?.format!=='bluff-lab-linear-q-v1'||!Array.isArray(model.weights)||model.weights.length!==12||!model.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<100))throw Error('invalid linear policy');
+ const r=model.rules;
+ if(!r||!(r.players===2&&r.initialDice===5&&r.faces===6&&r.onesWild===false&&r.bidOrder==='quantity-then-face'&&r.nextStarter==='loser'))throw Error('policy rules do not match this game');
+ if(model.trainingLineage!==undefined&&(!Array.isArray(model.trainingLineage)||model.trainingLineage.length>64))throw Error('invalid training lineage');
+ for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.episodes)||t.episodes<0||t.episodes>20000||!Number.isInteger(t.seed)||t.seed<0||t.seed>0xffffffff)throw Error('invalid training metadata');}
+ if(model.validation&&(!Number.isInteger(model.validation.seed)||model.validation.seed<0||model.validation.seed>0xffffffff||!Number.isInteger(model.validation.gamesPerOpponent)||model.validation.gamesPerOpponent<4||model.validation.gamesPerOpponent>2000))throw Error('invalid validation metadata');
+ return model;
+}
+const toFeatureAction=a=>a.type==='challenge'?null:{quantity:a.quantity,face:a.face};
+function learned(obs,model){const a=trainedAction(obs,model);return a?{type:'bid',...a}:{type:'challenge'};}
+export function opponentAction(obs,style,random){
+ if(style==='random'){const actions=legalActions(obs);return actions[Math.floor(random()*actions.length)];}
+ if(style==='mixed')return chooseAction(obs,['balanced','aggressive','skeptical'][Math.floor(random()*3)],random);
+ if(style==='support-bluffer'){
+   if(obs.bid&&probability(obs,obs.bid)<.4)return {type:'challenge'};
+   const bids=legalActions(obs).filter(a=>a.type==='bid').sort((a,b)=>probability(obs,b)-probability(obs,a)||a.quantity-b.quantity||a.face-b.face);
+   if(!bids.length)return {type:'challenge'};
+   return bids[Math.floor(random()*Math.min(4,bids.length))];
+ }
+ return chooseAction(obs,style,random);
+}
+export function simulateMatch({seed,focal=0,starter=0,model,opponent='balanced',epsilon=0,collect=false}){
+ validatePolicy(model);const diceRng=rng(seed),policyRng=[rng(seed^0x538432a1),rng(seed^0x2423a573)];let state=createGame(diceRng,5,starter);const path=[];let calls=0,bids=0,bluffs=0,raiseTotal=0,decisions=0;
+ while(state.phase!=='finished'){
+   if(state.phase==='reveal'){state=nextRound(state,diceRng);continue;}
+   const p=state.turn,obs=observe(state,p);let action;
+   if(p===focal){
+     if(policyRng[p]()<epsilon){const actions=legalActions(obs);action=actions[Math.floor(policyRng[p]()*actions.length)];}else action=learned(obs,model);
+     const f=policyFeatures(obs,toFeatureAction(action));if(collect)path.push(f);decisions++;
+     if(action.type==='challenge')calls++;else{bids++;raiseTotal+=f[5];if(f[2]<.5)bluffs++;}
+   }else action=typeof opponent==='object'?learned(obs,opponent):opponentAction(obs,opponent,policyRng[p]);
+   state=applyAction(state,p,action);if(decisions>1000)throw Error('simulation failed to terminate');
+ }
+ return {win:state.winner===focal,reward:state.winner===focal?1:-1,path,calls,bids,bluffs,raiseTotal,decisions};
+}
+function solve(a,b){
+ const n=b.length,m=a.map((r,i)=>[...r,b[i]]);
+ for(let c=0;c<n;c++){let pivot=c;for(let r=c+1;r<n;r++)if(Math.abs(m[r][c])>Math.abs(m[pivot][c]))pivot=r;[m[c],m[pivot]]=[m[pivot],m[c]];if(Math.abs(m[c][c])<1e-12)throw Error('singular fit');const v=m[c][c];for(let j=c;j<=n;j++)m[c][j]/=v;for(let r=0;r<n;r++)if(r!==c){const z=m[r][c];for(let j=c;j<=n;j++)m[r][j]-=z*m[c][j];}}
+ return m.map(r=>r[n]);
+}
+const yieldNow=()=>new Promise(r=>setTimeout(r,0));
+function validateRun(episodes,seed){if(!Number.isInteger(episodes)||episodes<40||episodes>20000||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('use 40–20000 matches and an unsigned 32-bit seed');}
+export async function trainLocal({episodes=1000,seed=42,style='balanced',initialPolicy,onProgress=()=>{},shouldCancel=()=>false}){
+ validateRun(episodes,seed);validatePolicy(initialPolicy);if(!TRAINING_STYLES.includes(style))throw Error('unknown objective');
+ let model=structuredClone(initialPolicy),done=0;const history=[],opponents=['random','balanced','aggressive','skeptical','mixed'];
+ while(done<episodes){
+  const n=Math.min(100,episodes-done),a=Array.from({length:12},(_,i)=>Array.from({length:12},(_,j)=>i===j?500:0)),b=initialPolicy.weights.map(w=>500*w);let wins=0;
+  for(let k=0;k<n;k++){
+   if(shouldCancel())return {cancelled:true,completed:done+k,model:null,history};
+   const i=done+k,result=simulateMatch({seed:(seed+Math.imul(i,2654435761))>>>0,focal:i%2,starter:Math.floor(i/2)%2,model,opponent:opponents[Math.floor(i/4)%opponents.length],epsilon:.1+.25*(1-done/episodes),collect:true});wins+=+result.win;
+   for(const x of result.path){const bonus=style==='pressure'?.15*x[5]*(1-x[2]):style==='skeptical'?.08*x[1]:0;const y=result.reward+bonus;for(let i=0;i<12;i++){b[i]+=x[i]*y;for(let j=0;j<12;j++)a[i][j]+=x[i]*x[j];}}
+   if(k%10===9)await yieldNow();
+  }
+  const fitted=solve(a,b);model.weights=model.weights.map((w,i)=>.5*w+.5*fitted[i]);done+=n;history.push({completed:done,exploratoryWinRate:wins/n});onProgress({completed:done,total:episodes,history:[...history]});await yieldNow();
+ }
+ model.trainingLineage=[...(initialPolicy.trainingLineage??[]),initialPolicy.training].filter(Boolean).map(t=>({algorithm:t.algorithm,episodes:t.episodes,seed:t.seed}));
+ model.training={algorithm:'local damped ridge Monte Carlo policy iteration',episodes,seed,style,objective:style==='balanced'?'final match result':`final match result plus ${style} action reward shaping`,opponents,history,initialWeights:[...initialPolicy.weights],ridge:500,regularization:'anchor to initial weights'};
+ const validationSeed=(1600000000+(seed%1000000))>>>0;
+ const candidateEval=await evaluateLocal({model,seed:validationSeed,games:80,opponents:['balanced','aggressive','skeptical'],shouldCancel});
+ if(candidateEval.cancelled)return {cancelled:true,completed:done,model:null,history};
+ const startingEval=await evaluateLocal({model:initialPolicy,seed:validationSeed,games:80,opponents:['balanced','aggressive','skeptical'],shouldCancel});
+ if(startingEval.cancelled)return {cancelled:true,completed:done,model:null,history};
+ const candidateWinRate=candidateEval.results.reduce((s,r)=>s+r.winRate,0)/3,startingWinRate=startingEval.results.reduce((s,r)=>s+r.winRate,0)/3;
+ const validation={seed:validationSeed,gamesPerOpponent:80,candidateWinRate,startingWinRate,passesRegressionScreen:candidateWinRate>=startingWinRate-.03,meaning:'small validation screen only, not a significant improvement claim; candidate does not replace built-in policy',candidate:candidateEval.results,starting:startingEval.results};
+ model.validation={seed:validationSeed,gamesPerOpponent:80,candidateWinRate,startingWinRate,passesRegressionScreen:validation.passesRegressionScreen};
+ return {cancelled:false,completed:done,model,history,validation};
+}
+export async function evaluateLocal({model,seed=900000,games=200,opponents=['balanced','aggressive','skeptical','support-bluffer'],onProgress=()=>{},shouldCancel=()=>false}){
+ validatePolicy(model);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('invalid evaluation seed');if(!Number.isInteger(games)||games<4||games>2000||games%4!==0)throw Error('evaluation matches must be a multiple of four, 4–2000');
+ const usedSeeds=new Set();for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.seed)||!Number.isInteger(t.episodes))continue;if(t.algorithm==='local damped ridge Monte Carlo policy iteration'){for(let i=0;i<t.episodes;i++)usedSeeds.add((t.seed+Math.imul(i,2654435761))>>>0);}else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)usedSeeds.add(t.seed+e*100000+i);}}
+ if(model.validation?.seed!==undefined)for(let i=0;i<(model.validation.gamesPerOpponent??80)/4;i++)usedSeeds.add((model.validation.seed+i)>>>0);
+ for(let i=0;i<games/4;i++)if(usedSeeds.has((seed+i)>>>0))throw Error('evaluation seed overlaps recorded training or validation; choose a different seed');
+ const results=[];let completed=0;
+ for(const opponent of opponents){let wins=0,calls=0,bids=0,bluffs=0,raiseTotal=0,decisions=0;const records=[];
+  for(let i=0;i<games;i++){
+   if(shouldCancel())return {cancelled:true,results};
+   const gameSeed=(seed+Math.floor(i/4))>>>0,r=simulateMatch({seed:gameSeed,focal:i%2,starter:Math.floor(i/2)%2,model,opponent});wins+=+r.win;calls+=r.calls;bids+=r.bids;bluffs+=r.bluffs;raiseTotal+=r.raiseTotal;decisions+=r.decisions;records.push({seed:gameSeed,focal:i%2,starter:Math.floor(i/2)%2,win:r.win});completed++;
+   if(i%10===9){onProgress({completed,total:games*opponents.length});await yieldNow();}
+  }
+  // Four games per seed are correlated: report seed-cluster standard error, not iid-game intervals.
+  const groups=[];for(let j=0;j<records.length;j+=4)groups.push(records.slice(j,j+4).filter(r=>r.win).length/4);
+  const mean=wins/games,variance=groups.length>1?groups.reduce((s,v)=>s+(v-mean)**2,0)/(groups.length-1):0,se=Math.sqrt(variance/groups.length);
+  results.push({opponent,games,wins,winRate:mean,seedClusters:groups.length,approximateCluster95:groups.length>=10&&variance>0?[Math.max(0,mean-1.96*se),Math.min(1,mean+1.96*se)]:null,intervalNote:groups.length<10?'fewer than ten independent seeds':variance===0?'no observed seed variation; interval not estimated':'normal approximation over independent seed clusters',challengeRate:calls/decisions,lowPriorBidRate:bluffs/Math.max(1,bids),meanRaiseFraction:raiseTotal/Math.max(1,bids),records});
+ }
+ return {cancelled:false,seed,results,limitations:'synthetic fixed opponents, small seed-cluster normal intervals, not optimality or human skill; evaluation seeds must differ from training'};
+}

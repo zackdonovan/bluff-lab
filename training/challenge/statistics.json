@@ -1,0 +1,387 @@
+{
+  "method": "5000 paired bootstrap resamples of deal-seed clusters (all four focal-seat/starter configurations stay together); marginal descriptive intervals, not multiplicity-adjusted",
+  "rows": [
+    {
+      "opponent": "balanced",
+      "oldWinRate": 0.7875,
+      "learnedWinRate": 0.7575,
+      "pairedWinDifference": -0.03,
+      "pairedSeedBootstrap95": [
+        -0.0675,
+        0.005
+      ],
+      "variants": {
+        "original": {
+          "windows": 2316,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.2867012089810017
+        },
+        "learned": {
+          "windows": 1797,
+          "challenges": 255,
+          "caughtBluffs": 102,
+          "challengeRate": 0.1419031719532554,
+          "challengeRate95": [
+            0.12375616061482374,
+            0.16116487957464398
+          ],
+          "precision": 0.4,
+          "precision95": [
+            0.32806166007905135,
+            0.4756137853228752
+          ],
+          "sourceBluffRate": 0.30495269894268223
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 2316,
+        "oldChallenges": 0,
+        "learnedChallenges": 388,
+        "learnedCaughtBluffs": 125
+      }
+    },
+    {
+      "opponent": "aggressive",
+      "oldWinRate": 0.715,
+      "learnedWinRate": 0.7575,
+      "pairedWinDifference": 0.0425,
+      "pairedSeedBootstrap95": [
+        -0.0075,
+        0.0925
+      ],
+      "variants": {
+        "original": {
+          "windows": 2133,
+          "challenges": 1,
+          "caughtBluffs": 1,
+          "challengeRate": 0.00046882325363338024,
+          "challengeRate95": [
+            0.0,
+            0.0014534883720930232
+          ],
+          "precision": 1.0,
+          "precision95": [
+            1.0,
+            1.0
+          ],
+          "sourceBluffRate": 0.44210032817627753
+        },
+        "learned": {
+          "windows": 1525,
+          "challenges": 334,
+          "caughtBluffs": 201,
+          "challengeRate": 0.21901639344262294,
+          "challengeRate95": [
+            0.19459044462287003,
+            0.24461977390871611
+          ],
+          "precision": 0.6017964071856288,
+          "precision95": [
+            0.5344778325123152,
+            0.669542137117282
+          ],
+          "sourceBluffRate": 0.45704918032786884
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 2133,
+        "oldChallenges": 1,
+        "learnedChallenges": 462,
+        "learnedCaughtBluffs": 257
+      }
+    },
+    {
+      "opponent": "cautious",
+      "oldWinRate": 0.88,
+      "learnedWinRate": 0.835,
+      "pairedWinDifference": -0.045,
+      "pairedSeedBootstrap95": [
+        -0.0775,
+        -0.015
+      ],
+      "variants": {
+        "original": {
+          "windows": 1931,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.050233039875712066
+        },
+        "learned": {
+          "windows": 1536,
+          "challenges": 200,
+          "caughtBluffs": 55,
+          "challengeRate": 0.13020833333333334,
+          "challengeRate95": [
+            0.1086909612394789,
+            0.15331976016872886
+          ],
+          "precision": 0.275,
+          "precision95": [
+            0.19026494711849773,
+            0.3717277486910995
+          ],
+          "sourceBluffRate": 0.06705729166666667
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 1931,
+        "oldChallenges": 0,
+        "learnedChallenges": 374,
+        "learnedCaughtBluffs": 74
+      }
+    },
+    {
+      "opponent": "honest",
+      "oldWinRate": 0.87,
+      "learnedWinRate": 0.82,
+      "pairedWinDifference": -0.05,
+      "pairedSeedBootstrap95": [
+        -0.0875,
+        -0.0175
+      ],
+      "variants": {
+        "original": {
+          "windows": 1996,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.0
+        },
+        "learned": {
+          "windows": 1561,
+          "challenges": 143,
+          "caughtBluffs": 0,
+          "challengeRate": 0.09160794362588084,
+          "challengeRate95": [
+            0.06950613933331874,
+            0.11587016186562123
+          ],
+          "precision": 0.0,
+          "precision95": [
+            0.0,
+            0.0
+          ],
+          "sourceBluffRate": 0.0
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 1996,
+        "oldChallenges": 0,
+        "learnedChallenges": 321,
+        "learnedCaughtBluffs": 0
+      }
+    },
+    {
+      "opponent": "bluffer",
+      "oldWinRate": 0.5825,
+      "learnedWinRate": 0.7225,
+      "pairedWinDifference": 0.14,
+      "pairedSeedBootstrap95": [
+        0.0825,
+        0.1975
+      ],
+      "variants": {
+        "original": {
+          "windows": 2342,
+          "challenges": 2,
+          "caughtBluffs": 2,
+          "challengeRate": 0.0008539709649871904,
+          "challengeRate95": [
+            0.0,
+            0.0022017217880653194
+          ],
+          "precision": 1.0,
+          "precision95": [
+            1.0,
+            1.0
+          ],
+          "sourceBluffRate": 0.6801878736122972
+        },
+        "learned": {
+          "windows": 1597,
+          "challenges": 371,
+          "caughtBluffs": 262,
+          "challengeRate": 0.23231058234189106,
+          "challengeRate95": [
+            0.20111254702668432,
+            0.2655808067548124
+          ],
+          "precision": 0.706199460916442,
+          "precision95": [
+            0.6398997331449651,
+            0.7748192869178596
+          ],
+          "sourceBluffRate": 0.6712586098935505
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 2342,
+        "oldChallenges": 2,
+        "learnedChallenges": 656,
+        "learnedCaughtBluffs": 472
+      }
+    },
+    {
+      "opponent": "random",
+      "oldWinRate": 0.58,
+      "learnedWinRate": 0.66,
+      "pairedWinDifference": 0.08,
+      "pairedSeedBootstrap95": [
+        0.0375,
+        0.125
+      ],
+      "variants": {
+        "original": {
+          "windows": 843,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.7224199288256228
+        },
+        "learned": {
+          "windows": 626,
+          "challenges": 248,
+          "caughtBluffs": 193,
+          "challengeRate": 0.3961661341853035,
+          "challengeRate95": [
+            0.35787587295192047,
+            0.4341094724900737
+          ],
+          "precision": 0.7782258064516129,
+          "precision95": [
+            0.7203305084745762,
+            0.832061780790703
+          ],
+          "sourceBluffRate": 0.7156549520766773
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 843,
+        "oldChallenges": 0,
+        "learnedChallenges": 367,
+        "learnedCaughtBluffs": 281
+      }
+    },
+    {
+      "opponent": "pressure",
+      "oldWinRate": 0.1275,
+      "learnedWinRate": 0.515,
+      "pairedWinDifference": 0.3875,
+      "pairedSeedBootstrap95": [
+        0.3325,
+        0.445
+      ],
+      "variants": {
+        "original": {
+          "windows": 3235,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.6386398763523957
+        },
+        "learned": {
+          "windows": 1886,
+          "challenges": 411,
+          "caughtBluffs": 273,
+          "challengeRate": 0.21792152704135737,
+          "challengeRate95": [
+            0.18635459689270994,
+            0.25136264189826907
+          ],
+          "precision": 0.6642335766423357,
+          "precision95": [
+            0.5931369037586381,
+            0.7338313278568399
+          ],
+          "sourceBluffRate": 0.7110286320254506
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 3235,
+        "oldChallenges": 0,
+        "learnedChallenges": 766,
+        "learnedCaughtBluffs": 403
+      }
+    },
+    {
+      "opponent": "careful",
+      "oldWinRate": 0.89,
+      "learnedWinRate": 0.835,
+      "pairedWinDifference": -0.055,
+      "pairedSeedBootstrap95": [
+        -0.0925,
+        -0.02
+      ],
+      "variants": {
+        "original": {
+          "windows": 2043,
+          "challenges": 0,
+          "caughtBluffs": 0,
+          "challengeRate": 0.0,
+          "challengeRate95": [
+            0.0,
+            0.0
+          ],
+          "precision": null,
+          "precision95": null,
+          "sourceBluffRate": 0.012726382770435633
+        },
+        "learned": {
+          "windows": 1622,
+          "challenges": 158,
+          "caughtBluffs": 9,
+          "challengeRate": 0.09741060419235512,
+          "challengeRate95": [
+            0.07615524948422099,
+            0.1201028036442848
+          ],
+          "precision": 0.056962025316455694,
+          "precision95": [
+            0.018627824562740543,
+            0.10270362828582005
+          ],
+          "sourceBluffRate": 0.02466091245376079
+        }
+      },
+      "matchedOriginalTrajectory": {
+        "windows": 2043,
+        "oldChallenges": 0,
+        "learnedChallenges": 318,
+        "learnedCaughtBluffs": 11
+      }
+    }
+  ]
+}

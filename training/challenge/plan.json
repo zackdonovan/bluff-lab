@@ -1,0 +1,20 @@
+{
+  "version":1,
+  "method":"Learn a ridge-regression challenge advantage head from paired simulator continuations; freeze original neural ensemble elsewhere.",
+  "sourceModel":"dist/coup-neural-policy.json",
+  "trainSeedStart":61000000,
+  "validationSeedStart":62000000,
+  "testSeedStart":63000000,
+  "trainGames":600,
+  "validationGames":200,
+  "maxCasesPerGame":4,
+  "rolloutsPerAction":8,
+  "maximumTransitions":600,
+  "trainingOpponents":["balanced","aggressive","cautious","honest","bluffer","random"],
+  "testOpponents":["balanced","aggressive","cautious","honest","bluffer","random","pressure","careful"],
+  "testSeedsPerOpponent":100,
+  "ridgeCandidates":[0.001,0.01,0.1,1,10],
+  "selection":"minimum validation mean squared paired-advantage error, no test tuning; challenge iff fitted advantage > 0; no manual threshold",
+  "privacy":"Only observation features at inference; hidden simulator state used only to obtain paired training targets. No opponent identity feature.",
+  "scope":"heads-up only, simulated opponents, original greedy policy for continuation"
+}

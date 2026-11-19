@@ -1,0 +1,35 @@
+{
+  "format": "coup-claim-belief-v1",
+  "weights": [
+    0.647501712397611,
+    0.8528351822935679,
+    -0.8213466227017014,
+    -0.41060814300696313,
+    -0.10254256169660272,
+    1.9225002021104258,
+    -0.6344329453679657,
+    0.03315467339126329,
+    0.5301802622665621,
+    0.5827112330436166,
+    0.23542305314919287,
+    2.3267948516361225,
+    -0.337219060064774,
+    0.24127873360861643
+  ],
+  "training": {
+    "algorithm": "L2-regularized logistic regression",
+    "games": 900,
+    "claims": 10659,
+    "seed_start": 11000000,
+    "steps": 1200,
+    "learning_rate": 0.3,
+    "regularization": 0.002,
+    "label": "claimant currently holds claimed role; hidden state used only for offline labels"
+  },
+  "limitations": [
+    "synthetic hand-coded opponents, not human calibration",
+    "threshold .5 ignores asymmetric game-value costs",
+    "no posterior correctness guarantee after strategic bidding",
+    "no hidden hands provided at inference"
+  ]
+}

@@ -1,0 +1,3 @@
+import {analyzeDecision} from './decision-analysis.mjs';
+let busy=false,cancelled=false;
+self.onmessage=async({data})=>{if(data?.type==='cancel'){cancelled=true;return;}if(data?.type!=='analyze'){self.postMessage({type:'error',message:'unknown analysis request'});return;}if(busy){self.postMessage({type:'error',message:'analysis already running'});return;}busy=true;cancelled=false;try{const result=await analyzeDecision({observation:data.observation,actions:data.actions,config:data.config,onProgress:p=>self.postMessage({type:'progress',...p}),shouldCancel:()=>cancelled});self.postMessage({type:result.cancelled?'cancelled':'complete',result});}catch(e){self.postMessage({type:'error',message:e.message});}finally{busy=false;}};
