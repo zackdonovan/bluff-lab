@@ -1,0 +1,189 @@
+{
+  "protocol": "bluff-lab-coup-phase1-v1",
+  "auditedRevision": "19feafc0aad95e39f284c96210fdd7faf9b31dc0",
+  "node": "v24.22.3",
+  "cap": 600,
+  "sensitivityCap": 120,
+  "bootstrap": {
+    "seed": 41603,
+    "draws": 4000
+  },
+  "rolloutPairs": {
+    "fit": 8,
+    "validation": 16,
+    "final": 16
+  },
+  "imitationSeed": 188513,
+  "rateGridDivisor": 20,
+  "lineage": {
+    "base": {
+      "parents": [
+        "unavailable component actors 81–83"
+      ],
+      "status": "reported training ranges; missing component weights and source"
+    },
+    "historicalStyles": {
+      "parent": "unavailable component 81 of base",
+      "family": "historical residual",
+      "status": "inferred child fit ranges; historical style evaluation/validation incomplete"
+    },
+    "belief": {
+      "parents": [],
+      "status": "reported collection range; incomplete generator and selection lineage"
+    },
+    "quadratic": {
+      "parents": [
+        "dist/coup-neural-policy.json"
+      ],
+      "status": "audited reproducible fit/validation; inherits base lineage gaps"
+    },
+    "imitation": {
+      "parents": [],
+      "status": "independent synthetic labels from checked-in generator"
+    },
+    "historical": [
+      {
+        "artifact": "dist/coup-neural-policy.json",
+        "use": "fit",
+        "start": 8100000,
+        "count": 4096
+      },
+      {
+        "artifact": "dist/coup-neural-policy.json",
+        "use": "fit",
+        "start": 8200000,
+        "count": 4096
+      },
+      {
+        "artifact": "dist/coup-neural-policy.json",
+        "use": "fit",
+        "start": 8300000,
+        "count": 4096
+      },
+      {
+        "artifact": "dist/coup-trained-pressure.json",
+        "use": "inferred fit",
+        "start": 81100000,
+        "count": 4096
+      },
+      {
+        "artifact": "dist/coup-trained-careful.json",
+        "use": "inferred fit",
+        "start": 82100000,
+        "count": 4096
+      },
+      {
+        "artifact": "dist/coup-neural-policy.json",
+        "use": "historical evaluation (conservative)",
+        "start": 24000000,
+        "count": 400
+      },
+      {
+        "artifact": "dist/coup-belief.json",
+        "use": "fit",
+        "start": 11000000,
+        "count": 900
+      },
+      {
+        "artifact": "training/challenge/model.json",
+        "use": "train",
+        "start": 61000000,
+        "count": 600
+      },
+      {
+        "artifact": "training/challenge/model.json",
+        "use": "validation",
+        "start": 62000000,
+        "count": 200
+      },
+      {
+        "artifact": "training/challenge/model.json",
+        "use": "test",
+        "start": 63000000,
+        "count": 100
+      }
+    ]
+  },
+  "panels": {
+    "fit": {
+      "families": [
+        "balanced",
+        "aggressive",
+        "cautious",
+        "honest",
+        "bluffer",
+        "random"
+      ],
+      "bands": [
+        [
+          90000000,
+          30
+        ],
+        [
+          90010000,
+          30
+        ],
+        [
+          90020000,
+          30
+        ],
+        [
+          90030000,
+          30
+        ],
+        [
+          90040000,
+          30
+        ]
+      ]
+    },
+    "validation": {
+      "families": [
+        "pressure",
+        "careful",
+        "retaliator"
+      ],
+      "bands": [
+        [
+          91000000,
+          200
+        ]
+      ]
+    },
+    "final": {
+      "families": [
+        "honest-bank",
+        "raider",
+        "contract",
+        "skeptic",
+        "switch",
+        "imitation"
+      ],
+      "bands": [
+        [
+          92000000,
+          500
+        ]
+      ]
+    }
+  },
+  "sha256": {
+    "dist/coup-neural-policy.json": "c20fd47d11563fd447f4a7b0636fc60af0b66314dc4cc4fc50c96e9dead55526",
+    "dist/coup-trained-pressure.json": "b874b26498179a5917f34e92359fbb8ccf5cc49bbf956fa358666b3a493d8575",
+    "dist/coup-trained-careful.json": "a43ae22a4a8c8961c1b7ccf2c028d3620e614173084a1759b819922f67a07474",
+    "dist/coup-belief.json": "9efddc648f227df134f2b8b1f1a4d0a756890c1a183d3a45a8ec8fbd1f81215a",
+    "training/challenge/model.json": "f1aad6c57bf34c92291a142e678f1c8d64a9ac6629a3842f28bb80e88fa45d42",
+    "dist/coup.js": "466d2cb99d9ebec723121716c457a6e926d670fc5724583700213642f3ff62de",
+    "dist/engine.js": "80358386982ea10c2bee5f30f9f04d5d5a89668f0ef374b9f2e0207c339fef11",
+    "dist/coup-policy.mjs": "46a6a2588b877190ef3f42c6577c3e1ae85eb9b7b044d9ceab3bf4e747e456a7",
+    "dist/coup-belief.mjs": "791750b168db51d8edb0401555fde191f0f77f05488178593f604f4b21451c5c",
+    "dist/coup-robust.mjs": "5da6c4a2da932afe980a718197bb67688972a69cce463f79e15f1e2ed9ad8bdb",
+    "training/challenge/common.mjs": "01f8187d13294f07155edfd571a5b6fe1ae8ad16c89b73af1fd2fd712f6c3ced",
+    "training/challenge/policy.mjs": "60a8186bdcaeb550ddb8a95b82550bd670a38ef555a8333d1acf86da6363f480",
+    "training/coup-opponents.mjs": "2a88b521a41372fa9e68afd1b2b4309ff7636a5d025a5b620b4b8c5e292cdeb0",
+    "training/phase1/freeze.mjs": "324aa56aa52e1d03c5d75a0930d75b1e121e8ff5a27e5fa456029db7fab8234c",
+    "training/phase1/opponents.mjs": "23faac94adaaf49798e65a4fd995dcbcea5875525167c4e681f3779a112daf58",
+    "training/phase1/run.mjs": "6fedf1ea394dddab978806b2e28af6dbd0e512bd2211b53fa367c043ada51b70",
+    "training/phase1/summary.mjs": "fd300b18a38c2427bd7a2646b09e1402e5396ecf09dd840982b413e557656cf1"
+  }
+}

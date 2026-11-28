@@ -2,13 +2,32 @@
 import {rng,createGame,observe,applyAction,nextRound,legalActions,chooseAction,probability} from './engine.js';
 import {trainedAction,policyFeatures} from './inference.mjs';
 export const TRAINING_STYLES=['balanced','pressure','skeptical'];
+const localAlgorithm='local damped ridge Monte Carlo policy iteration';
+const validationStart=seed=>(1600000000+(seed%1000000))>>>0;
+const validationGames=80;
+function recordedValidation(model){
+ const lineage=[...(model.validationLineage??[]),model.validation].filter(Boolean);
+ // Legacy local descendants stored training metadata but dropped validation.
+ // Recover the fixed 80-match screen used by this algorithm.
+ for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){
+  if(t.algorithm===localAlgorithm)lineage.push({seed:validationStart(t.seed),gamesPerOpponent:validationGames});
+ }
+ const unique=new Map();
+ for(const {seed,gamesPerOpponent} of lineage){
+  unique.set(seed,Math.max(unique.get(seed)??0,gamesPerOpponent));
+ }
+ return [...unique].map(([seed,gamesPerOpponent])=>({seed,gamesPerOpponent}));
+}
 export function validatePolicy(model){
  if(model?.format!=='bluff-lab-linear-q-v1'||!Array.isArray(model.weights)||model.weights.length!==12||!model.weights.every(x=>Number.isFinite(x)&&Math.abs(x)<100))throw Error('invalid linear policy');
  const r=model.rules;
  if(!r||!(r.players===2&&r.initialDice===5&&r.faces===6&&r.onesWild===false&&r.bidOrder==='quantity-then-face'&&r.nextStarter==='loser'))throw Error('policy rules do not match this game');
  if(model.trainingLineage!==undefined&&(!Array.isArray(model.trainingLineage)||model.trainingLineage.length>64))throw Error('invalid training lineage');
  for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.episodes)||t.episodes<0||t.episodes>20000||!Number.isInteger(t.seed)||t.seed<0||t.seed>0xffffffff)throw Error('invalid training metadata');}
- if(model.validation&&(!Number.isInteger(model.validation.seed)||model.validation.seed<0||model.validation.seed>0xffffffff||!Number.isInteger(model.validation.gamesPerOpponent)||model.validation.gamesPerOpponent<4||model.validation.gamesPerOpponent>2000))throw Error('invalid validation metadata');
+ if(model.validationLineage!==undefined&&(!Array.isArray(model.validationLineage)||model.validationLineage.length>64))throw Error('invalid validation lineage');
+ for(const v of [...(model.validationLineage??[]),...(model.validation==null?[]:[model.validation])]){
+  if(!v||!Number.isInteger(v.seed)||v.seed<0||v.seed>0xffffffff||!Number.isInteger(v.gamesPerOpponent)||v.gamesPerOpponent<4||v.gamesPerOpponent>2000||v.gamesPerOpponent%4!==0)throw Error('invalid validation metadata');
+ }
  return model;
 }
 const toFeatureAction=a=>a.type==='challenge'?null:{quantity:a.quantity,face:a.face};
@@ -58,23 +77,38 @@ export async function trainLocal({episodes=1000,seed=42,style='balanced',initial
   }
   const fitted=solve(a,b);model.weights=model.weights.map((w,i)=>.5*w+.5*fitted[i]);done+=n;history.push({completed:done,exploratoryWinRate:wins/n});onProgress({completed:done,total:episodes,history:[...history]});await yieldNow();
  }
+ model.validationLineage=recordedValidation(initialPolicy);
  model.trainingLineage=[...(initialPolicy.trainingLineage??[]),initialPolicy.training].filter(Boolean).map(t=>({algorithm:t.algorithm,episodes:t.episodes,seed:t.seed}));
- model.training={algorithm:'local damped ridge Monte Carlo policy iteration',episodes,seed,style,objective:style==='balanced'?'final match result':`final match result plus ${style} action reward shaping`,opponents,history,initialWeights:[...initialPolicy.weights],ridge:500,regularization:'anchor to initial weights'};
- const validationSeed=(1600000000+(seed%1000000))>>>0;
- const candidateEval=await evaluateLocal({model,seed:validationSeed,games:80,opponents:['balanced','aggressive','skeptical'],shouldCancel});
+ model.training={algorithm:localAlgorithm,episodes,seed,style,objective:style==='balanced'?'final match result':`final match result plus ${style} action reward shaping`,opponents,history,initialWeights:[...initialPolicy.weights],ridge:500,regularization:'anchor to initial weights'};
+ const validationSeed=validationStart(seed);
+ excludeUsedSeeds(model,validationSeed,validationGames,false);
+ const candidateEval=await runEvaluation({model,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
  if(candidateEval.cancelled)return {cancelled:true,completed:done,model:null,history};
- const startingEval=await evaluateLocal({model:initialPolicy,seed:validationSeed,games:80,opponents:['balanced','aggressive','skeptical'],shouldCancel});
+ const startingEval=await runEvaluation({model:initialPolicy,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
  if(startingEval.cancelled)return {cancelled:true,completed:done,model:null,history};
  const candidateWinRate=candidateEval.results.reduce((s,r)=>s+r.winRate,0)/3,startingWinRate=startingEval.results.reduce((s,r)=>s+r.winRate,0)/3;
- const validation={seed:validationSeed,gamesPerOpponent:80,candidateWinRate,startingWinRate,passesRegressionScreen:candidateWinRate>=startingWinRate-.03,meaning:'small validation screen only, not a significant improvement claim; candidate does not replace built-in policy',candidate:candidateEval.results,starting:startingEval.results};
- model.validation={seed:validationSeed,gamesPerOpponent:80,candidateWinRate,startingWinRate,passesRegressionScreen:validation.passesRegressionScreen};
+ const validation={seed:validationSeed,gamesPerOpponent:validationGames,candidateWinRate,startingWinRate,passesRegressionScreen:candidateWinRate>=startingWinRate-.03,meaning:'small validation screen only, not a significant improvement claim; candidate does not replace built-in policy',candidate:candidateEval.results,starting:startingEval.results};
+ model.validation={seed:validationSeed,gamesPerOpponent:validationGames,candidateWinRate,startingWinRate,passesRegressionScreen:validation.passesRegressionScreen};
  return {cancelled:false,completed:done,model,history,validation};
 }
-export async function evaluateLocal({model,seed=900000,games=200,opponents=['balanced','aggressive','skeptical','support-bluffer'],onProgress=()=>{},shouldCancel=()=>false}){
- validatePolicy(model);if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('invalid evaluation seed');if(!Number.isInteger(games)||games<4||games>2000||games%4!==0)throw Error('evaluation matches must be a multiple of four, 4–2000');
- const usedSeeds=new Set();for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.seed)||!Number.isInteger(t.episodes))continue;if(t.algorithm==='local damped ridge Monte Carlo policy iteration'){for(let i=0;i<t.episodes;i++)usedSeeds.add((t.seed+Math.imul(i,2654435761))>>>0);}else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)usedSeeds.add(t.seed+e*100000+i);}}
- if(model.validation?.seed!==undefined)for(let i=0;i<(model.validation.gamesPerOpponent??80)/4;i++)usedSeeds.add((model.validation.seed+i)>>>0);
+export async function evaluateLocal(options){
+ const {model,seed=900000,games=200,opponents=[]}=options;
+ validatePolicy(model);
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('invalid evaluation seed');
+ if(!Number.isInteger(games)||games<4||games>2000||games%4!==0)throw Error('evaluation matches must be a multiple of four, 4–2000');
+ excludeUsedSeeds(model,seed,games,true);
+ for(const opponent of opponents){
+  if(opponent&&typeof opponent==='object'){validatePolicy(opponent);excludeUsedSeeds(opponent,seed,games,true);}
+ }
+ return runEvaluation(options);
+}
+function excludeUsedSeeds(model,seed,games,includeValidation){
+ const usedSeeds=new Set();for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.seed)||!Number.isInteger(t.episodes))continue;if(t.algorithm===localAlgorithm){for(let i=0;i<t.episodes;i++)usedSeeds.add((t.seed+Math.imul(i,2654435761))>>>0);}else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)usedSeeds.add(t.seed+e*100000+i);}}
+ if(includeValidation)for(const v of recordedValidation(model))for(let i=0;i<v.gamesPerOpponent/4;i++)usedSeeds.add((v.seed+i)>>>0);
  for(let i=0;i<games/4;i++)if(usedSeeds.has((seed+i)>>>0))throw Error('evaluation seed overlaps recorded training or validation; choose a different seed');
+}
+
+async function runEvaluation({model,seed=900000,games=200,opponents=['balanced','aggressive','skeptical','support-bluffer'],onProgress=()=>{},shouldCancel=()=>{}}){
  const results=[];let completed=0;
  for(const opponent of opponents){let wins=0,calls=0,bids=0,bluffs=0,raiseTotal=0,decisions=0;const records=[];
   for(let i=0;i<games;i++){
