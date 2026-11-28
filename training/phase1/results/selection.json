@@ -1,0 +1,763 @@
+{
+  "manifest": "a4ca954b82b99c5429a30f6e121d32e885cf7adaa940e9445f5d9cfcef5dda45",
+  "table": {
+    "all": {
+      "n": 3480,
+      "delta": -460.375
+    },
+    "challenge/assassinate": {
+      "n": 487,
+      "delta": -61.375
+    },
+    "true": {
+      "n": 2267,
+      "delta": -762.25
+    },
+    "challenge/assassinate/true": {
+      "n": 296,
+      "delta": -126.875
+    },
+    "challenge/assassinate/2/1/true": {
+      "n": 44,
+      "delta": -3.125
+    },
+    "challenge/assassinate/prior/2": {
+      "n": 170,
+      "t": 106,
+      "expected": 46.04487179487184
+    },
+    "challenge/tax": {
+      "n": 1436,
+      "delta": -111.25
+    },
+    "false": {
+      "n": 1213,
+      "delta": 301.875
+    },
+    "challenge/tax/false": {
+      "n": 539,
+      "delta": 121.375
+    },
+    "challenge/tax/1/1/false": {
+      "n": 78,
+      "delta": 25.25
+    },
+    "challenge/tax/prior/1": {
+      "n": 196,
+      "t": 94,
+      "expected": 32.37179487179495
+    },
+    "challenge/steal": {
+      "n": 740,
+      "delta": -256
+    },
+    "challenge/steal/true": {
+      "n": 615,
+      "delta": -277.875
+    },
+    "challenge/steal/1/2/true": {
+      "n": 119,
+      "delta": -77.125
+    },
+    "challenge/steal/prior/3": {
+      "n": 383,
+      "t": 346,
+      "expected": 162.0384615384617
+    },
+    "challenge/tax/true": {
+      "n": 897,
+      "delta": -232.625
+    },
+    "challenge/tax/2/2/true": {
+      "n": 478,
+      "delta": -108
+    },
+    "challenge/tax/prior/3": {
+      "n": 643,
+      "t": 483,
+      "expected": 272.0384615384635
+    },
+    "challenge/assassinate/false": {
+      "n": 191,
+      "delta": 65.5
+    },
+    "challenge/assassinate/2/2/false": {
+      "n": 53,
+      "delta": 17.375
+    },
+    "challenge/assassinate/prior/3": {
+      "n": 241,
+      "t": 160,
+      "expected": 101.96153846153794
+    },
+    "challenge/tax/2/1/false": {
+      "n": 139,
+      "delta": 20.625
+    },
+    "challenge/exchange": {
+      "n": 355,
+      "delta": -39.5
+    },
+    "challenge/exchange/false": {
+      "n": 209,
+      "delta": 36.125
+    },
+    "challenge/exchange/2/2/false": {
+      "n": 63,
+      "delta": 9.125
+    },
+    "challenge/exchange/prior/3": {
+      "n": 159,
+      "t": 103,
+      "expected": 67.26923076923052
+    },
+    "challenge/exchange/2/1/false": {
+      "n": 60,
+      "delta": 3.25
+    },
+    "challenge/exchange/prior/2": {
+      "n": 126,
+      "t": 31,
+      "expected": 33.78846153846156
+    },
+    "challenge/exchange/true": {
+      "n": 146,
+      "delta": -75.625
+    },
+    "challenge/exchange/2/2/true": {
+      "n": 87,
+      "delta": -48.5
+    },
+    "challenge/assassinate/2/1/false": {
+      "n": 43,
+      "delta": 10.5
+    },
+    "challenge/tax/1/2/true": {
+      "n": 212,
+      "delta": -25.25
+    },
+    "challenge/exchange/1/2/true": {
+      "n": 31,
+      "delta": -15.25
+    },
+    "challenge/tax/1/2/false": {
+      "n": 67,
+      "delta": 21.625
+    },
+    "challenge/tax/prior/2": {
+      "n": 582,
+      "t": 319,
+      "expected": 161.02564102564128
+    },
+    "challenge/steal/2/2/true": {
+      "n": 368,
+      "delta": -130.25
+    },
+    "challenge/tax/2/1/true": {
+      "n": 115,
+      "delta": -51
+    },
+    "challenge/assassinate/1/2/false": {
+      "n": 60,
+      "delta": 26
+    },
+    "challenge/steal/1/1/true": {
+      "n": 71,
+      "delta": -63.875
+    },
+    "challenge/steal/prior/2": {
+      "n": 262,
+      "t": 210,
+      "expected": 72.4551282051283
+    },
+    "challenge/tax/1/1/true": {
+      "n": 92,
+      "delta": -48.375
+    },
+    "challenge/steal/2/1/true": {
+      "n": 57,
+      "delta": -6.625
+    },
+    "challenge/assassinate/1/1/true": {
+      "n": 43,
+      "delta": -34.125
+    },
+    "challenge/assassinate/1/2/true": {
+      "n": 133,
+      "delta": -70.625
+    },
+    "challenge/steal/prior/1": {
+      "n": 86,
+      "t": 59,
+      "expected": 14.217948717948701
+    },
+    "challenge/tax/2/2/false": {
+      "n": 255,
+      "delta": 53.875
+    },
+    "challenge/assassinate/prior/1": {
+      "n": 67,
+      "t": 27,
+      "expected": 11.141025641025635
+    },
+    "block-challenge/steal": {
+      "n": 321,
+      "delta": -16.125
+    },
+    "block-challenge/steal/false": {
+      "n": 90,
+      "delta": 30.75
+    },
+    "block-challenge/steal/1/1/false": {
+      "n": 16,
+      "delta": 9.125
+    },
+    "block-challenge/steal/prior/0": {
+      "n": 10,
+      "t": 3,
+      "expected": 0.8333333333333337
+    },
+    "block-challenge/assassinate": {
+      "n": 141,
+      "delta": 23.875
+    },
+    "block-challenge/assassinate/false": {
+      "n": 59,
+      "delta": 26.25
+    },
+    "block-challenge/assassinate/2/2/false": {
+      "n": 20,
+      "delta": 8.375
+    },
+    "block-challenge/assassinate/prior/3": {
+      "n": 74,
+      "t": 54,
+      "expected": 31.307692307692324
+    },
+    "challenge/steal/false": {
+      "n": 125,
+      "delta": 21.875
+    },
+    "challenge/steal/2/2/false": {
+      "n": 47,
+      "delta": 5
+    },
+    "challenge/exchange/prior/1": {
+      "n": 61,
+      "t": 12,
+      "expected": 10.05128205128205
+    },
+    "challenge/assassinate/prior/0": {
+      "n": 8,
+      "t": 3,
+      "expected": 0.666666666666667
+    },
+    "challenge/assassinate/2/2/true": {
+      "n": 76,
+      "delta": -19
+    },
+    "block-challenge/assassinate/true": {
+      "n": 82,
+      "delta": -2.375
+    },
+    "block-challenge/assassinate/2/1/true": {
+      "n": 13,
+      "delta": -0.375
+    },
+    "block-challenge/assassinate/prior/1": {
+      "n": 18,
+      "t": 9,
+      "expected": 2.9999999999999982
+    },
+    "block-challenge/assassinate/2/2/true": {
+      "n": 48,
+      "delta": 4.125
+    },
+    "challenge/assassinate/1/1/false": {
+      "n": 35,
+      "delta": 11.625
+    },
+    "challenge/steal/2/1/false": {
+      "n": 42,
+      "delta": 4.5
+    },
+    "challenge/exchange/1/1/false": {
+      "n": 48,
+      "delta": 10
+    },
+    "challenge/exchange/1/2/false": {
+      "n": 38,
+      "delta": 13.75
+    },
+    "block-challenge/steal/1/2/false": {
+      "n": 6,
+      "delta": 3.125
+    },
+    "block-challenge/steal/prior/1": {
+      "n": 65,
+      "t": 19,
+      "expected": 10.65384615384615
+    },
+    "block-challenge/steal/2/1/false": {
+      "n": 50,
+      "delta": 14.125
+    },
+    "block-challenge/assassinate/2/1/false": {
+      "n": 25,
+      "delta": 6
+    },
+    "block-challenge/assassinate/prior/2": {
+      "n": 47,
+      "t": 18,
+      "expected": 12.46794871794872
+    },
+    "block-challenge/steal/prior/2": {
+      "n": 151,
+      "t": 116,
+      "expected": 42.95512820512827
+    },
+    "challenge/exchange/2/1/true": {
+      "n": 17,
+      "delta": -1.375
+    },
+    "challenge/exchange/1/1/true": {
+      "n": 11,
+      "delta": -10.5
+    },
+    "block-challenge/steal/2/2/false": {
+      "n": 18,
+      "delta": 4.375
+    },
+    "block-challenge/steal/prior/3": {
+      "n": 95,
+      "t": 93,
+      "expected": 40.192307692307644
+    },
+    "challenge/steal/1/1/false": {
+      "n": 23,
+      "delta": 9.625
+    },
+    "challenge/tax/prior/0": {
+      "n": 15,
+      "t": 1,
+      "expected": 1.2500000000000009
+    },
+    "challenge/steal/1/2/false": {
+      "n": 13,
+      "delta": 2.75
+    },
+    "block-challenge/assassinate/1/2/false": {
+      "n": 8,
+      "delta": 7
+    },
+    "block-challenge/steal/true": {
+      "n": 231,
+      "delta": -46.875
+    },
+    "block-challenge/steal/1/2/true": {
+      "n": 69,
+      "delta": -17
+    },
+    "challenge/steal/prior/0": {
+      "n": 9,
+      "t": 0,
+      "expected": 0.7500000000000003
+    },
+    "challenge/exchange/prior/0": {
+      "n": 9,
+      "t": 0,
+      "expected": 0.7500000000000003
+    },
+    "block-challenge/steal/2/2/true": {
+      "n": 132,
+      "delta": -18.5
+    },
+    "block-challenge/steal/2/1/true": {
+      "n": 11,
+      "delta": 0
+    },
+    "block-challenge/steal/1/1/true": {
+      "n": 19,
+      "delta": -11.375
+    },
+    "block-challenge/assassinate/1/1/false": {
+      "n": 6,
+      "delta": 4.875
+    },
+    "block-challenge/assassinate/1/2/true": {
+      "n": 14,
+      "delta": -2.5
+    },
+    "block-challenge/assassinate/1/1/true": {
+      "n": 7,
+      "delta": -3.625
+    },
+    "block-challenge/assassinate/prior/0": {
+      "n": 2,
+      "t": 1,
+      "expected": 0.16666666666666674
+    }
+  },
+  "imitation": [
+    {
+      "tax": -0.12419038023138379,
+      "steal": 0.4574248470388755,
+      "exchange": -0.7817005779013904,
+      "assassinate": 0.6584616225720553,
+      "block": -0.6931471805599453
+    },
+    {
+      "tax": 1.9909628129962564,
+      "steal": 2.2321626286975,
+      "exchange": 0.4574248470388755,
+      "assassinate": 3.4420193761824107,
+      "block": 2.277267285009756
+    }
+  ],
+  "target": 0.12824283163533243,
+  "rates": [
+    {
+      "rate": 0,
+      "achieved": 0
+    },
+    {
+      "rate": 0.05,
+      "achieved": 0.05128205128205128
+    },
+    {
+      "rate": 0.1,
+      "achieved": 0.1062867045345143
+    },
+    {
+      "rate": 0.15,
+      "achieved": 0.1626605884790717
+    },
+    {
+      "rate": 0.2,
+      "achieved": 0.20517033629094095
+    },
+    {
+      "rate": 0.25,
+      "achieved": 0.24933656397830853
+    },
+    {
+      "rate": 0.3,
+      "achieved": 0.2952496954933009
+    },
+    {
+      "rate": 0.35,
+      "achieved": 0.3313519666118629
+    },
+    {
+      "rate": 0.4,
+      "achieved": 0.3877632101708383
+    },
+    {
+      "rate": 0.45,
+      "achieved": 0.448862039898848
+    },
+    {
+      "rate": 0.5,
+      "achieved": 0.49443956687152474
+    },
+    {
+      "rate": 0.55,
+      "achieved": 0.5555727076258105
+    },
+    {
+      "rate": 0.6,
+      "achieved": 0.6037705703786548
+    },
+    {
+      "rate": 0.65,
+      "achieved": 0.6510511504717762
+    },
+    {
+      "rate": 0.7,
+      "achieved": 0.7040304445597647
+    },
+    {
+      "rate": 0.75,
+      "achieved": 0.7490636704119851
+    },
+    {
+      "rate": 0.8,
+      "achieved": 0.7925463557921791
+    },
+    {
+      "rate": 0.85,
+      "achieved": 0.8427649069502469
+    },
+    {
+      "rate": 0.9,
+      "achieved": 0.885708722741433
+    },
+    {
+      "rate": 0.95,
+      "achieved": 0.9461523005826803
+    },
+    {
+      "rate": 1,
+      "achieved": 1
+    }
+  ],
+  "selectedRate": 0.1,
+  "ranking": [
+    "quadratic",
+    "action",
+    "bayes-ev",
+    "original",
+    "impossibility",
+    "prior-ev",
+    "logistic",
+    "rate"
+  ],
+  "selectedPolicy": "quadratic",
+  "replicateValidation": [
+    {
+      "start": 90000000,
+      "count": 30,
+      "cases": 694,
+      "summary": {
+        "original": {
+          "win": 0.6504166666666665,
+          "win95": [
+            0.6366666666666667,
+            0.6633333333333334
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "calls": 0,
+          "windows": 12093
+        },
+        "bayes-ev": {
+          "win": 0.7516666666666667,
+          "win95": [
+            0.7308333333333337,
+            0.7720833333333339
+          ],
+          "delta": 0.10125,
+          "delta95": [
+            0.08333333333333334,
+            0.1191666666666667
+          ],
+          "calls": 998,
+          "windows": 9433
+        },
+        "action": {
+          "win": 0.6970833333333332,
+          "win95": [
+            0.6829166666666666,
+            0.7116666666666669
+          ],
+          "delta": 0.04666666666666667,
+          "delta95": [
+            0.03666666666666668,
+            0.057083333333333305
+          ],
+          "calls": 391,
+          "windows": 10840
+        }
+      }
+    },
+    {
+      "start": 90010000,
+      "count": 30,
+      "cases": 693,
+      "summary": {
+        "original": {
+          "win": 0.6504166666666665,
+          "win95": [
+            0.6366666666666667,
+            0.6633333333333334
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "calls": 0,
+          "windows": 12093
+        },
+        "bayes-ev": {
+          "win": 0.7333333333333334,
+          "win95": [
+            0.7087499999999998,
+            0.7579166666666665
+          ],
+          "delta": 0.08291666666666671,
+          "delta95": [
+            0.06041666666666666,
+            0.10500000000000002
+          ],
+          "calls": 2342,
+          "windows": 8545
+        },
+        "action": {
+          "win": 0.7075000000000001,
+          "win95": [
+            0.6887499999999998,
+            0.725833333333333
+          ],
+          "delta": 0.05708333333333333,
+          "delta95": [
+            0.04541666666666667,
+            0.06916666666666661
+          ],
+          "calls": 305,
+          "windows": 11041
+        }
+      }
+    },
+    {
+      "start": 90020000,
+      "count": 30,
+      "cases": 705,
+      "summary": {
+        "original": {
+          "win": 0.6504166666666665,
+          "win95": [
+            0.6366666666666667,
+            0.6633333333333334
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "calls": 0,
+          "windows": 12093
+        },
+        "bayes-ev": {
+          "win": 0.6354166666666664,
+          "win95": [
+            0.6087499999999997,
+            0.660833333333333
+          ],
+          "delta": -0.014999999999999984,
+          "delta95": [
+            -0.04416666666666671,
+            0.012083333333333356
+          ],
+          "calls": 1940,
+          "windows": 10101
+        },
+        "action": {
+          "win": 0.7075000000000001,
+          "win95": [
+            0.6887499999999998,
+            0.725833333333333
+          ],
+          "delta": 0.05708333333333333,
+          "delta95": [
+            0.04541666666666667,
+            0.06916666666666661
+          ],
+          "calls": 305,
+          "windows": 11041
+        }
+      }
+    },
+    {
+      "start": 90030000,
+      "count": 30,
+      "cases": 684,
+      "summary": {
+        "original": {
+          "win": 0.6504166666666665,
+          "win95": [
+            0.6366666666666667,
+            0.6633333333333334
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "calls": 0,
+          "windows": 12093
+        },
+        "bayes-ev": {
+          "win": 0.6620833333333335,
+          "win95": [
+            0.6325000000000001,
+            0.6899999999999997
+          ],
+          "delta": 0.011666666666666659,
+          "delta95": [
+            -0.017916666666666668,
+            0.039583333333333325
+          ],
+          "calls": 2195,
+          "windows": 8579
+        },
+        "action": {
+          "win": 0.7075000000000001,
+          "win95": [
+            0.6887499999999998,
+            0.725833333333333
+          ],
+          "delta": 0.05708333333333333,
+          "delta95": [
+            0.04541666666666667,
+            0.06916666666666661
+          ],
+          "calls": 305,
+          "windows": 11041
+        }
+      }
+    },
+    {
+      "start": 90040000,
+      "count": 30,
+      "cases": 704,
+      "summary": {
+        "original": {
+          "win": 0.6504166666666665,
+          "win95": [
+            0.6366666666666667,
+            0.6633333333333334
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "calls": 0,
+          "windows": 12093
+        },
+        "bayes-ev": {
+          "win": 0.6708333333333333,
+          "win95": [
+            0.6416666666666667,
+            0.6979166666666664
+          ],
+          "delta": 0.02041666666666667,
+          "delta95": [
+            -0.009999999999999998,
+            0.04916666666666664
+          ],
+          "calls": 2114,
+          "windows": 9332
+        },
+        "action": {
+          "win": 0.7075000000000001,
+          "win95": [
+            0.6887499999999998,
+            0.725833333333333
+          ],
+          "delta": 0.05708333333333333,
+          "delta95": [
+            0.04541666666666667,
+            0.06916666666666661
+          ],
+          "calls": 305,
+          "windows": 11041
+        }
+      }
+    }
+  ]
+}
