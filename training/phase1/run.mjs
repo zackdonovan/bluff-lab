@@ -17,9 +17,9 @@ const frozen = read(path);
 checkManifest(frozen);
 const [, , , logistic, quadratic] = modelPaths.map(read);
 const imitation = fitImitator(frozen.imitationSeed);
-const variants = ['original', 'impossibility', 'bayes-ev', 'logistic', 'action', 'rate', 'quadratic'];
-const [stage, output] = process.argv.slice(2);
-if (!['develop', 'confirm'].includes(stage) || !output) throw Error('usage: run.mjs develop|confirm OUTPUT_DIRECTORY');
+const variants = ['original', 'impossibility', 'prior-ev', 'bayes-ev', 'logistic', 'action', 'rate', 'quadratic'];
+const [stage, output, expectedSelection] = process.argv.slice(2);
+if (!['develop', 'confirm'].includes(stage) || !output) throw Error('usage: run.mjs develop OUTPUT_DIRECTORY | confirm OUTPUT_DIRECTORY SELECTION_SHA256');
 mkdirSync(output, {recursive: true});
 const startTime = performance.now();
 const cpuStart = process.cpuUsage();
@@ -44,14 +44,17 @@ function stratum(o, claimant) {
 
 function forecast(table, event) {
   const {cell: [action, stakes], prior} = event;
-  if (prior === 0) return {truth: 0, value: conditional(table, action, stakes, false), constant: pooled(table, action)};
+  const bluff = conditional(table, action, stakes, false);
+  const honest = conditional(table, action, stakes, true);
+  const priorValue = (1 - prior) * bluff + prior * honest;
+  const constant = pooled(table, action);
+  if (prior === 0) return {truth: 0, value: bluff, priorValue, constant};
   // Calibrate claim likelihood ratios using evidence only from fit trajectories.
   const bin = Math.min(3, Math.floor(prior * 8));
   const {n = 0, t = 0, expected = 0} = table[action + '/prior/' + bin] ?? {};
   const oddsRatio = ((t + 4) / (n - t + 4)) / ((expected + 4) / (n - expected + 4));
   const truth = prior * oddsRatio / (1 - prior + prior * oddsRatio);
-  return {truth, value: (1 - truth) * conditional(table, action, stakes, false)
-    + truth * conditional(table, action, stakes, true), constant: pooled(table, action)};
+  return {truth, value: (1 - truth) * bluff + truth * honest, priorValue, constant};
 }
 
 function shrink(entry, parent, strength) {
@@ -81,6 +84,7 @@ function decision(o, variant, f, rate, random) {
   const prior = cardPrior(o);
   const call = {
     impossibility: () => prior === 0,
+    'prior-ev': () => f.priorValue > 0,
     'bayes-ev': () => f.value > 0,
     logistic: () => claimProbability(o, logistic) < .5,
     action: () => f.constant > 0,
@@ -103,9 +107,9 @@ function match({seed, focal, starter, family, variant, table, rate, collect = fa
     const o = observation(state, player);
     const focalWindow = player === focal && challengeWindow(o);
     const event = focalWindow && (collect || probe) ? diagnostics(o, state) : null;
+    const t = collect ? performance.now() : 0;
     // Policy inputs are computed from observation, independently of offline truth.
     const f = focalWindow && table ? forecast(table, {prior: cardPrior(o), cell: stratum(o, claimInfo(o).claimant)}) : null;
-    const t = collect ? performance.now() : 0;
     const action = player === focal ? decision(o, variant, f, rate, focalRandom)
       : playOpponent(o, family, opponentRandom, imitation);
     if (collect && player === focal) timing.push(performance.now() - t);
@@ -230,7 +234,9 @@ if (stage === 'develop') {
     ranking, selectedPolicy: ranking[0], replicateValidation});
   save('validation-summary.json', {matches: summary, probes: summarizeProbes(validationProbes, selected.rate, frozen)});
 } else {
-  const lock = read(output + '/selection.json');
+  const lockPath = output + '/selection.json';
+  if (hash(lockPath) !== expectedSelection) throw Error('selection does not match the pre-confirmation SHA-256');
+  const lock = read(lockPath);
   if (lock.manifest !== hash(path)) throw Error('selection is from a different protocol');
   // Confirmatory execution consumes the committed selection byte for byte.
   const panel = frozen.panels.final;
