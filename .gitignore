@@ -4,3 +4,6 @@ __pycache__/
 .env
 .env.*
 node_modules/
+/training/challenge/train.json
+/training/challenge/validation.json
+/training/challenge/test.json

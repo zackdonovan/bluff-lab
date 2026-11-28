@@ -33,3 +33,5 @@ tests exercise game transitions, hidden-information observations, replays, persi
 this is a fan-made practice tool. it is not affiliated with the publishers of coup.
 
 large generated match logs are omitted. the coup study scripts regenerate their inputs and full evaluation; running the default tests skips the two checks that require those generated logs.
+
+The [project audit](PROJECT_AUDIT.md) records the reproduced results and evidence gaps. The [research roadmap](ROADMAP.md) defines baselines and acceptance criteria for future work.

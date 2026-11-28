@@ -30,4 +30,4 @@ Actions: `{type:'income'|'foreign-aid'|'tax'|'exchange'}`, `{type:'steal'|'assas
 
 `node --test tests/coup.test.js` covers deterministic deals, hidden information, rejection of illegal and out-of-turn actions, mandatory coups, coin accounting, challenges, block restrictions, proof replacement, double-loss assassination cases, exchanges, elimination and turn skipping. A seeded 300-game simulation spans 2–6 players with three baseline personas, checking conservation of all 15 role cards, nonnegative integer coins, legal decision availability, and exactly one survivor at termination.
 
-This checks mechanics, not competitive playing strength. The Coup baselines have not been benchmarked against humans or optimized by self-play. Training work elsewhere in the project is for Liar's Dice, not Coup.
+These tests check mechanics. The [Coup challenge study](training/challenge/README.md) evaluates a heads-up research candidate against synthetic opponents. No human benchmark is available.
