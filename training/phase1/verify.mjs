@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+import {readFileSync, readdirSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createGame, observation, step} from '../../dist/coup.js';
+import {cardPrior, claimInfo} from '../../dist/coup-belief.mjs';
+import {neuralCoupAction} from '../../dist/coup-policy.mjs';
+import {base} from '../challenge/common.mjs';
+import {challengeWindow} from '../challenge/policy.mjs';
+import {checkManifest, hash, read} from './freeze.mjs';
+import {summarize, summarizeProbes} from './summary.mjs';
+
+const directory = process.argv[2];
+if (!directory) throw Error('usage: verify.mjs RESULTS_DIRECTORY');
+const path = 'training/phase1/manifest.json';
+const config = read(path);
+checkManifest(config);
+const load = name => JSON.parse(gunzipSync(readFileSync(directory + '/' + name)));
+const lockPath = directory + '/selection.json';
+const selection = read(lockPath);
+assert.equal(selection.manifest, hash(path));
+const final = read(directory + '/final-summary.json');
+assert.equal(final.selection, hash(lockPath));
+let matches = 0, transitions = 0, hiddenSwaps = 0;
+
+function replay(record, probe) {
+  let state = createGame({seed: record.seed, startingPlayer: record.starter});
+  const events = new Map(record.events.map(e => [e.index, e]));
+  assert.equal(events.size, record.events.length);
+  if (probe) events.set(probe.index, probe);
+  let windows = 0;
+  for (const [i, action] of record.actions.entries()) {
+    const player = state.activePlayer;
+    const event = events.get(i);
+    const o = player === record.focal ? observation(state, player) : null;
+    if (o && challengeWindow(o)) {
+      windows++;
+      if (record.variant !== 'explore') assert.ok(event);
+    } else if (o) {
+      // Every stored focal move outside the intervention uses the exact greedy
+      // browser inference entry point with its standard action guard.
+      assert.deepEqual(action, neuralCoupAction(o, base));
+    }
+    if (event) {
+      assert.ok(o && challengeWindow(o));
+      const {role, claimant} = claimInfo(o);
+      assert.equal(event.role, role);
+      assert.equal(event.truth, state.players[claimant].cards.some(c => !c.revealed && c.role === role));
+      assert.equal(event.call, action.type === 'challenge');
+      assert.equal(event.prior, cardPrior(o));
+      assert.ok(!event.truth || event.prior > 0);
+      if (hiddenSwaps < 10_000) {
+        const copy = structuredClone(state);
+        const card = copy.players[claimant].cards.find(c => !c.revealed);
+        [card.role, copy.deck[0]] = [copy.deck[0], card.role];
+        assert.deepEqual(observation(copy, player), o);
+        hiddenSwaps++;
+      }
+    }
+    state = step(state, player, action);
+  }
+  if (record.variant === 'explore') assert.equal(Boolean(probe), windows > 0);
+  else assert.equal(windows, events.size);
+  assert.equal(state.phase, 'finished');
+  assert.equal(state.winner, record.winner);
+  matches++;
+  transitions += record.actions.length;
+}
+
+const finalRecords = [], probeRecords = [];
+for (const name of readdirSync(directory).filter(x => x.endsWith('.json.gz')).sort()) {
+  const rows = load(name);
+  for (const row of rows) replay(row.record ?? row, row.probe);
+  if (name.startsWith('final-')) finalRecords.push(...rows);
+  if (name.startsWith('probes-')) probeRecords.push(...rows);
+}
+const variants = Object.keys(final.matches.macro);
+const entries = panel => {
+  const result = [];
+  for (const [start, count] of panel.bands) {
+    for (let seed = start; seed < start + count; seed++) {
+      for (const family of panel.families) {
+        for (const focal of [0, 1]) {
+          for (const starter of [0, 1]) result.push({seed, family, focal, starter});
+        }
+      }
+    }
+  }
+  return result;
+};
+assert.deepEqual(summarize(finalRecords, entries(config.panels.final), variants, config, selection.selectedPolicy), final.matches);
+// Bootstrap order follows manifest family order and ascending deal seed within each family.
+const orderedProbes = config.panels.final.families.flatMap(f => probeRecords.filter(x => x.record.family === f));
+assert.deepEqual(summarizeProbes(orderedProbes, selection.selectedRate, config), final.probes);
+const validation = read(directory + '/validation-summary.json');
+assert.deepEqual(summarize(load('validation.json.gz'), entries(config.panels.validation), variants, config), validation.matches);
+assert.deepEqual(summarizeProbes(load('validation-probes.json.gz'), selection.selectedRate, config), validation.probes);
+console.log(JSON.stringify({matchesIncludingRepeatedValidationRows: matches, transitions, hiddenSwaps}));
