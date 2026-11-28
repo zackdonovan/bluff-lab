@@ -66,13 +66,6 @@ function replay(record, probe) {
   transitions += record.actions.length;
 }
 
-const finalRecords = [], probeRecords = [];
-for (const name of readdirSync(directory).filter(x => x.endsWith('.json.gz')).sort()) {
-  const rows = load(name);
-  for (const row of rows) replay(row.record ?? row, row.probe);
-  if (name.startsWith('final-')) finalRecords.push(...rows);
-  if (name.startsWith('probes-')) probeRecords.push(...rows);
-}
 const variants = Object.keys(final.matches.macro);
 const entries = panel => {
   const result = [];
@@ -87,11 +80,64 @@ const entries = panel => {
   }
   return result;
 };
+function checkGrid(rows, grid, policies, pairs) {
+  const key = ({family, seed, focal, starter, variant}) => JSON.stringify([family, seed, focal, starter, variant]);
+  const keys = new Set(grid.flatMap(entry => policies.map(variant => key({...entry, variant}))));
+  for (const row of rows) {
+    assert.ok(keys.delete(key(row.record ?? row)), 'unexpected or duplicate match');
+    if (row.probe) {
+      assert.equal(row.probe.pairs.length, pairs);
+      for (const pair of row.probe.pairs) {
+        assert.equal(pair.length, 2);
+        for (const {win, steps} of pair) {
+          assert.ok(win === 0 || win === 1);
+          assert.ok(Number.isInteger(steps) && steps > 0 && steps <= config.cap);
+        }
+      }
+    }
+  }
+  assert.equal(keys.size, 0, 'incomplete match file');
+}
+function rate(rows) {
+  let calls = 0, windows = 0;
+  for (const {events} of rows) {
+    windows += events.length;
+    calls += events.filter(x => x.call).length;
+  }
+  return calls / windows;
+}
+
+const finalRecords = [], probeRecords = [], observedRates = [];
+const validationEntries = entries(config.panels.validation);
+const finalEntries = entries(config.panels.final);
+for (const name of readdirSync(directory).filter(x => x.endsWith('.json.gz')).sort()) {
+  const rows = load(name);
+  for (const row of rows) replay(row.record ?? row, row.probe);
+  if (name === 'fit.json.gz') checkGrid(rows, entries(config.panels.fit), ['explore'], config.rolloutPairs.fit);
+  if (name.startsWith('rate-validation-')) {
+    checkGrid(rows, validationEntries, ['rate']);
+    observedRates[Number(name.match(/-(\d+)\.json/)[1])] = rate(rows);
+  }
+  if (name.startsWith('replicate-')) checkGrid(rows, validationEntries, ['original', 'bayes-ev', 'action']);
+  if (name === 'validation-probes.json.gz') checkGrid(rows, validationEntries.filter(k =>
+    (k.seed - config.panels.validation.bands[0][0]) % 5 === 0), ['explore'], config.rolloutPairs.validation);
+  if (name.startsWith('final-')) finalRecords.push(...rows);
+  if (name.startsWith('probes-')) probeRecords.push(...rows);
+}
+assert.deepEqual(observedRates, selection.rates.map(x => x.achieved));
+assert.equal(selection.selectedRate, selection.rates.reduce((best, x) =>
+  Math.abs(x.achieved - selection.target) < Math.abs(best.achieved - selection.target) ? x : best).rate);
+checkGrid(probeRecords, finalEntries.filter(k => (k.seed - config.panels.final.bands[0][0]) % 7 === 0),
+  ['explore'], config.rolloutPairs.final);
 assert.deepEqual(summarize(finalRecords, entries(config.panels.final), variants, config, selection.selectedPolicy), final.matches);
 // Bootstrap order follows manifest family order and ascending deal seed within each family.
 const orderedProbes = config.panels.final.families.flatMap(f => probeRecords.filter(x => x.record.family === f));
 assert.deepEqual(summarizeProbes(orderedProbes, selection.selectedRate, config), final.probes);
 const validation = read(directory + '/validation-summary.json');
-assert.deepEqual(summarize(load('validation.json.gz'), entries(config.panels.validation), variants, config), validation.matches);
+const validationRecords = load('validation.json.gz');
+assert.equal(rate(validationRecords.filter(x => x.variant === 'quadratic')), selection.target);
+assert.deepEqual(summarize(validationRecords, validationEntries, variants, config), validation.matches);
+assert.deepEqual([...variants].sort((a, b) => validation.matches.macro[b].win - validation.matches.macro[a].win), selection.ranking);
+assert.equal(selection.selectedPolicy, selection.ranking[0]);
 assert.deepEqual(summarizeProbes(load('validation-probes.json.gz'), selection.selectedRate, config), validation.probes);
 console.log(JSON.stringify({matchesIncludingRepeatedValidationRows: matches, transitions, hiddenSwaps}));
