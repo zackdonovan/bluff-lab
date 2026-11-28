@@ -35,17 +35,14 @@ Hand-coded browser personas are distinct from learned training objectives. The p
 
 ## reproduce
 
-From the project root, with Node and Python/NumPy:
+From the project root, with Node:
 
 ```sh
 node --test tests/trainer.test.js
-node training/platform-study.mjs
-node training/style-probe.mjs
-node training/final-holdout.mjs
-OPENBLAS_NUM_THREADS=1 python training/paired_intervals.py
+node training/dice-baseline.mjs --retrain > /tmp/bluff-lab-dice-audit.json
 ```
 
-The study includes all nine runs, not just successful seeds. Output files are overwritten. Training/evaluation parameters, seeds and model weights are recorded. JS seeded RNG deliberately differs from the original Python experiment, so do not equate their deal sequences.
+The historical platform-study, style-probe, final-holdout and paired-interval scripts are missing, along with the original Python trainer, raw records and final holdout seed. The audit rebuilds the v2 weights and evaluates them on a new, explicitly seeded cohort. See the [project audit](../PROJECT_AUDIT.md) for results and provenance.
 
 ## safety and practical limits
 
