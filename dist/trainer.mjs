@@ -81,6 +81,7 @@ export async function trainLocal({episodes=1000,seed=42,style='balanced',initial
  model.trainingLineage=[...(initialPolicy.trainingLineage??[]),initialPolicy.training].filter(Boolean).map(t=>({algorithm:t.algorithm,episodes:t.episodes,seed:t.seed}));
  model.training={algorithm:localAlgorithm,episodes,seed,style,objective:style==='balanced'?'final match result':`final match result plus ${style} action reward shaping`,opponents,history,initialWeights:[...initialPolicy.weights],ridge:500,regularization:'anchor to initial weights'};
  const validationSeed=validationStart(seed);
+ excludeUsedSeeds(model,validationSeed,validationGames,false);
  const candidateEval=await runEvaluation({model,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
  if(candidateEval.cancelled)return {cancelled:true,completed:done,model:null,history};
  const startingEval=await runEvaluation({model:initialPolicy,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
@@ -108,7 +109,6 @@ function excludeUsedSeeds(model,seed,games,includeValidation){
 }
 
 async function runEvaluation({model,seed=900000,games=200,opponents=['balanced','aggressive','skeptical','support-bluffer'],onProgress=()=>{},shouldCancel=()=>{}}){
- excludeUsedSeeds(model,seed,games,false);
  const results=[];let completed=0;
  for(const opponent of opponents){let wins=0,calls=0,bids=0,bluffs=0,raiseTotal=0,decisions=0;const records=[];
   for(let i=0;i<games;i++){
