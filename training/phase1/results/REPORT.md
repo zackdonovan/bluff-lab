@@ -115,3 +115,5 @@ Quadratic remains the comparison reference locked for this study in commit `eb15
 ## Reproduction checks
 
 The audited Coup reproduction runner matched the three archived raw-file SHA-256 values and structurally matched both the quadratic checkpoint and the statistics artifact. The generated-artifact suite passed 102 tests. The clean checkout suite passed 100 tests with its two artifact-dependent skips. The five development fit bands generated 3,600 games, 3,480 sampled windows and 55,680 continuation branches with 838,004 transitions.
+
+The verifier replayed 109,680 development records, including repeated validation rows, and 97,728 final records, including the matched source games. It checked 5,320,788 legal transitions, ran 10,000 hidden-card observation swaps in each scope, and reproduced the validation and final summaries from the raw files.
