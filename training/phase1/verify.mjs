@@ -9,8 +9,10 @@ import {challengeWindow} from '../challenge/policy.mjs';
 import {checkManifest, hash, read} from './freeze.mjs';
 import {summarize, summarizeProbes} from './summary.mjs';
 
-const directory = process.argv[2];
-if (!directory) throw Error('usage: verify.mjs RESULTS_DIRECTORY');
+const [directory, scope = 'all'] = process.argv.slice(2);
+if (!directory || !['all', 'development', 'final'].includes(scope)) {
+  throw Error('usage: verify.mjs RESULTS_DIRECTORY [all|development|final]');
+}
 const path = 'training/phase1/manifest.json';
 const config = read(path);
 checkManifest(config);
@@ -18,8 +20,11 @@ const load = name => JSON.parse(gunzipSync(readFileSync(directory + '/' + name))
 const lockPath = directory + '/selection.json';
 const selection = read(lockPath);
 assert.equal(selection.manifest, hash(path));
-const final = read(directory + '/final-summary.json');
-assert.equal(final.selection, hash(lockPath));
+const development = scope !== 'final';
+const confirm = scope !== 'development';
+const validation = read(directory + '/validation-summary.json');
+const final = confirm ? read(directory + '/final-summary.json') : null;
+if (confirm) assert.equal(final.selection, hash(lockPath));
 let matches = 0, transitions = 0, hiddenSwaps = 0;
 
 function replay(record, probe) {
@@ -66,7 +71,7 @@ function replay(record, probe) {
   transitions += record.actions.length;
 }
 
-const variants = Object.keys(final.matches.macro);
+const variants = Object.keys(validation.matches.macro);
 const entries = panel => {
   const result = [];
   for (const [start, count] of panel.bands) {
@@ -111,6 +116,8 @@ const finalRecords = [], probeRecords = [], observedRates = [];
 const validationEntries = entries(config.panels.validation);
 const finalEntries = entries(config.panels.final);
 for (const name of readdirSync(directory).filter(x => x.endsWith('.json.gz')).sort()) {
+  const finalFile = name.startsWith('final-') || name.startsWith('probes-');
+  if (finalFile ? !confirm : !development) continue;
   const rows = load(name);
   for (const row of rows) replay(row.record ?? row, row.probe);
   if (name === 'fit.json.gz') checkGrid(rows, entries(config.panels.fit), ['explore'], config.rolloutPairs.fit);
@@ -124,20 +131,23 @@ for (const name of readdirSync(directory).filter(x => x.endsWith('.json.gz')).so
   if (name.startsWith('final-')) finalRecords.push(...rows);
   if (name.startsWith('probes-')) probeRecords.push(...rows);
 }
-assert.deepEqual(observedRates, selection.rates.map(x => x.achieved));
-assert.equal(selection.selectedRate, selection.rates.reduce((best, x) =>
-  Math.abs(x.achieved - selection.target) < Math.abs(best.achieved - selection.target) ? x : best).rate);
-checkGrid(probeRecords, finalEntries.filter(k => (k.seed - config.panels.final.bands[0][0]) % 7 === 0),
-  ['explore'], config.rolloutPairs.final);
-assert.deepEqual(summarize(finalRecords, entries(config.panels.final), variants, config, selection.selectedPolicy), final.matches);
-// Bootstrap order follows manifest family order and ascending deal seed within each family.
-const orderedProbes = config.panels.final.families.flatMap(f => probeRecords.filter(x => x.record.family === f));
-assert.deepEqual(summarizeProbes(orderedProbes, selection.selectedRate, config), final.probes);
-const validation = read(directory + '/validation-summary.json');
-const validationRecords = load('validation.json.gz');
-assert.equal(rate(validationRecords.filter(x => x.variant === 'quadratic')), selection.target);
-assert.deepEqual(summarize(validationRecords, validationEntries, variants, config), validation.matches);
-assert.deepEqual([...variants].sort((a, b) => validation.matches.macro[b].win - validation.matches.macro[a].win), selection.ranking);
-assert.equal(selection.selectedPolicy, selection.ranking[0]);
-assert.deepEqual(summarizeProbes(load('validation-probes.json.gz'), selection.selectedRate, config), validation.probes);
-console.log(JSON.stringify({matchesIncludingRepeatedValidationRows: matches, transitions, hiddenSwaps}));
+if (development) {
+  assert.deepEqual(observedRates, selection.rates.map(x => x.achieved));
+  assert.equal(selection.selectedRate, selection.rates.reduce((best, x) =>
+    Math.abs(x.achieved - selection.target) < Math.abs(best.achieved - selection.target) ? x : best).rate);
+  const validationRecords = load('validation.json.gz');
+  assert.equal(rate(validationRecords.filter(x => x.variant === 'quadratic')), selection.target);
+  assert.deepEqual(summarize(validationRecords, validationEntries, variants, config), validation.matches);
+  assert.deepEqual([...variants].sort((a, b) => validation.matches.macro[b].win - validation.matches.macro[a].win), selection.ranking);
+  assert.equal(selection.selectedPolicy, selection.ranking[0]);
+  assert.deepEqual(summarizeProbes(load('validation-probes.json.gz'), selection.selectedRate, config), validation.probes);
+}
+if (confirm) {
+  checkGrid(probeRecords, finalEntries.filter(k => (k.seed - config.panels.final.bands[0][0]) % 7 === 0),
+    ['explore'], config.rolloutPairs.final);
+  assert.deepEqual(summarize(finalRecords, finalEntries, variants, config, selection.selectedPolicy), final.matches);
+  // Bootstrap order follows manifest family order and ascending deal seed within each family.
+  const orderedProbes = config.panels.final.families.flatMap(f => probeRecords.filter(x => x.record.family === f));
+  assert.deepEqual(summarizeProbes(orderedProbes, selection.selectedRate, config), final.probes);
+}
+console.log(JSON.stringify({scope, matchesIncludingRepeatedValidationRows: matches, transitions, hiddenSwaps}));
