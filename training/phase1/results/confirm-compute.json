@@ -1,0 +1,13 @@
+{
+  "node": "v24.22.3",
+  "arch": "x64",
+  "platform": "linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "wallSeconds": 236.074089119,
+  "cpuMicroseconds": {
+    "user": 236348319,
+    "system": 2630957
+  },
+  "measuredPolicyCalls": 1376171,
+  "policyP95Milliseconds": 0.08949199999915436
+}

@@ -1,0 +1,5009 @@
+{
+  "selection": "887f0b42552e9ccf24099ef0dae2f5ca46c5fff096ee777e32ec2b3bc55f3e1f",
+  "matches": {
+    "reference": "quadratic",
+    "macro": {
+      "original": {
+        "win": 0.778583333333334,
+        "win95": [
+          0.7675833333333328,
+          0.7888333333333338
+        ],
+        "delta": 0.04691666666666663,
+        "delta95": [
+          0.036416666666666694,
+          0.058166666666666623
+        ],
+        "calls": 23,
+        "windows": 72988
+      },
+      "impossibility": {
+        "win": 0.778583333333334,
+        "win95": [
+          0.7675833333333328,
+          0.7888333333333338
+        ],
+        "delta": 0.04691666666666663,
+        "delta95": [
+          0.036416666666666694,
+          0.058166666666666623
+        ],
+        "calls": 23,
+        "windows": 72988
+      },
+      "prior-ev": {
+        "win": 0.5985000000000001,
+        "win95": [
+          0.5845833333333335,
+          0.6122500000000002
+        ],
+        "delta": -0.13316666666666666,
+        "delta95": [
+          -0.14941666666666678,
+          -0.1167499999999999
+        ],
+        "calls": 15495,
+        "windows": 22701
+      },
+      "bayes-ev": {
+        "win": 0.7694166666666672,
+        "win95": [
+          0.7577500000000006,
+          0.7807500000000002
+        ],
+        "delta": 0.03774999999999999,
+        "delta95": [
+          0.027499999999999983,
+          0.048333333333333374
+        ],
+        "calls": 7544,
+        "windows": 47200
+      },
+      "logistic": {
+        "win": 0.7821666666666661,
+        "win95": [
+          0.7719166666666665,
+          0.7919166666666657
+        ],
+        "delta": 0.050499999999999955,
+        "delta95": [
+          0.03908333333333337,
+          0.06200000000000003
+        ],
+        "calls": 3359,
+        "windows": 61583
+      },
+      "action": {
+        "win": 0.7950833333333341,
+        "win95": [
+          0.7850000000000003,
+          0.8045833333333332
+        ],
+        "delta": 0.06341666666666669,
+        "delta95": [
+          0.05199999999999997,
+          0.07516666666666665
+        ],
+        "calls": 2560,
+        "windows": 60595
+      },
+      "rate": {
+        "win": 0.7280833333333342,
+        "win95": [
+          0.7177500000000001,
+          0.7381666666666665
+        ],
+        "delta": -0.0035833333333333333,
+        "delta95": [
+          -0.015250000000000015,
+          0.008333333333333326
+        ],
+        "calls": 5583,
+        "windows": 55815
+      },
+      "quadratic": {
+        "win": 0.7316666666666671,
+        "win95": [
+          0.7193333333333337,
+          0.7437500000000002
+        ],
+        "delta": 0,
+        "delta95": [
+          0,
+          0
+        ],
+        "calls": 6931,
+        "windows": 45642
+      }
+    },
+    "family": {
+      "honest-bank": {
+        "original": {
+          "games": 2000,
+          "wins": 1616,
+          "win": 0.808,
+          "win95": [
+            0.789,
+            0.827
+          ],
+          "delta": 0.046,
+          "delta95": [
+            0.0315,
+            0.062
+          ],
+          "simultaneousLower95": 0.0285,
+          "overall": {
+            "windows": 6214,
+            "true": 6214,
+            "calls": 0,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3093,
+              "true": 3093,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 3121,
+              "true": 3121,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2906,
+              "true": 2906,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 187,
+              "true": 187,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1235,
+              "true": 1235,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1886,
+              "true": 1886,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 78358,
+          "maxSteps": 100,
+          "aboveSensitivityCap": 0
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 1616,
+          "win": 0.808,
+          "win95": [
+            0.789,
+            0.827
+          ],
+          "delta": 0.046,
+          "delta95": [
+            0.0315,
+            0.062
+          ],
+          "simultaneousLower95": 0.0285,
+          "overall": {
+            "windows": 6214,
+            "true": 6214,
+            "calls": 0,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3093,
+              "true": 3093,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 3121,
+              "true": 3121,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2906,
+              "true": 2906,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 187,
+              "true": 187,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1235,
+              "true": 1235,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1886,
+              "true": 1886,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 78358,
+          "maxSteps": 100,
+          "aboveSensitivityCap": 0
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 1337,
+          "win": 0.6685,
+          "win95": [
+            0.642,
+            0.695
+          ],
+          "delta": -0.0935,
+          "delta95": [
+            -0.119,
+            -0.0695
+          ],
+          "simultaneousLower95": -0.1245,
+          "overall": {
+            "windows": 1761,
+            "true": 1761,
+            "calls": 1761,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 952,
+              "true": 952,
+              "calls": 952,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 809,
+              "true": 809,
+              "calls": 809,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 812,
+              "true": 812,
+              "calls": 812,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 140,
+              "true": 140,
+              "calls": 140,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 274,
+              "true": 274,
+              "calls": 274,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 535,
+              "true": 535,
+              "calls": 535,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 48861,
+          "maxSteps": 45,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 1546,
+          "win": 0.773,
+          "win95": [
+            0.7465,
+            0.798
+          ],
+          "delta": 0.011,
+          "delta95": [
+            -0.004,
+            0.0265
+          ],
+          "simultaneousLower95": -0.008,
+          "overall": {
+            "windows": 5015,
+            "true": 5015,
+            "calls": 594,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3052,
+              "true": 3052,
+              "calls": 81,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 1963,
+              "true": 1963,
+              "calls": 513,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2843,
+              "true": 2843,
+              "calls": 48,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 209,
+              "true": 209,
+              "calls": 33,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 330,
+              "true": 330,
+              "calls": 330,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1633,
+              "true": 1633,
+              "calls": 183,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 64585,
+          "maxSteps": 82,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 1605,
+          "win": 0.8025,
+          "win95": [
+            0.7825,
+            0.8225
+          ],
+          "delta": 0.0405,
+          "delta95": [
+            0.0235,
+            0.059
+          ],
+          "simultaneousLower95": 0.0205,
+          "overall": {
+            "windows": 5838,
+            "true": 5838,
+            "calls": 200,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3045,
+              "true": 3045,
+              "calls": 104,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2793,
+              "true": 2793,
+              "calls": 96,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2870,
+              "true": 2870,
+              "calls": 78,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 175,
+              "true": 175,
+              "calls": 26,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 903,
+              "true": 903,
+              "calls": 96,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1890,
+              "true": 1890,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 73997,
+          "maxSteps": 100,
+          "aboveSensitivityCap": 0
+        },
+        "action": {
+          "games": 2000,
+          "wins": 1651,
+          "win": 0.8255,
+          "win95": [
+            0.805,
+            0.845
+          ],
+          "delta": 0.0635,
+          "delta95": [
+            0.0465,
+            0.0815
+          ],
+          "simultaneousLower95": 0.0435,
+          "overall": {
+            "windows": 5429,
+            "true": 5429,
+            "calls": 330,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3025,
+              "true": 3025,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2404,
+              "true": 2404,
+              "calls": 330,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2831,
+              "true": 2831,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 194,
+              "true": 194,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 330,
+              "true": 330,
+              "calls": 330,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2074,
+              "true": 2074,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 68017,
+          "maxSteps": 91,
+          "aboveSensitivityCap": 0
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 1498,
+          "win": 0.749,
+          "win95": [
+            0.727,
+            0.77
+          ],
+          "delta": -0.013,
+          "delta95": [
+            -0.03,
+            0.0045
+          ],
+          "simultaneousLower95": -0.034,
+          "overall": {
+            "windows": 5431,
+            "true": 5431,
+            "calls": 527,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 2725,
+              "true": 2725,
+              "calls": 249,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2706,
+              "true": 2706,
+              "calls": 278,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2509,
+              "true": 2509,
+              "calls": 234,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 216,
+              "true": 216,
+              "calls": 15,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 991,
+              "true": 991,
+              "calls": 94,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1715,
+              "true": 1715,
+              "calls": 184,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 72196,
+          "maxSteps": 116,
+          "aboveSensitivityCap": 0
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 1524,
+          "win": 0.762,
+          "win95": [
+            0.74,
+            0.783
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 4814,
+            "true": 4814,
+            "calls": 567,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 2862,
+              "true": 2862,
+              "calls": 168,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 1952,
+              "true": 1952,
+              "calls": 399,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2693,
+              "true": 2693,
+              "calls": 149,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 169,
+              "true": 169,
+              "calls": 19,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1132,
+              "true": 1132,
+              "calls": 19,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 820,
+              "true": 820,
+              "calls": 380,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 69096,
+          "maxSteps": 101,
+          "aboveSensitivityCap": 0
+        }
+      },
+      "raider": {
+        "original": {
+          "games": 2000,
+          "wins": 1621,
+          "win": 0.8105,
+          "win95": [
+            0.79,
+            0.8305
+          ],
+          "delta": -0.0115,
+          "delta95": [
+            -0.028,
+            0.0045
+          ],
+          "simultaneousLower95": -0.0315,
+          "overall": {
+            "windows": 15573,
+            "true": 7181,
+            "calls": 8,
+            "caught": 8,
+            "impossible": 8
+          },
+          "phases": {
+            "challenge": {
+              "windows": 11482,
+              "true": 4696,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge": {
+              "windows": 4091,
+              "true": 2485,
+              "calls": 2,
+              "caught": 2,
+              "impossible": 2
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 11482,
+              "true": 4696,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge/assassinate": {
+              "windows": 1511,
+              "true": 859,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge/steal": {
+              "windows": 2580,
+              "true": 1626,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 96062,
+          "maxSteps": 110,
+          "aboveSensitivityCap": 0
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 1621,
+          "win": 0.8105,
+          "win95": [
+            0.79,
+            0.8305
+          ],
+          "delta": -0.0115,
+          "delta95": [
+            -0.028,
+            0.0045
+          ],
+          "simultaneousLower95": -0.0315,
+          "overall": {
+            "windows": 15573,
+            "true": 7181,
+            "calls": 8,
+            "caught": 8,
+            "impossible": 8
+          },
+          "phases": {
+            "challenge": {
+              "windows": 11482,
+              "true": 4696,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge": {
+              "windows": 4091,
+              "true": 2485,
+              "calls": 2,
+              "caught": 2,
+              "impossible": 2
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 11482,
+              "true": 4696,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge/assassinate": {
+              "windows": 1511,
+              "true": 859,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge/steal": {
+              "windows": 2580,
+              "true": 1626,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 96062,
+          "maxSteps": 110,
+          "aboveSensitivityCap": 0
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 1253,
+          "win": 0.6265,
+          "win95": [
+            0.6005,
+            0.652
+          ],
+          "delta": -0.1955,
+          "delta95": [
+            -0.2195,
+            -0.171
+          ],
+          "simultaneousLower95": -0.224,
+          "overall": {
+            "windows": 6330,
+            "true": 2884,
+            "calls": 2202,
+            "caught": 1240,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 5471,
+              "true": 2358,
+              "calls": 1343,
+              "caught": 907,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 859,
+              "true": 526,
+              "calls": 859,
+              "caught": 333,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 5471,
+              "true": 2358,
+              "calls": 1343,
+              "caught": 907,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 396,
+              "true": 248,
+              "calls": 396,
+              "caught": 148,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 463,
+              "true": 278,
+              "calls": 463,
+              "caught": 185,
+              "impossible": 0
+            }
+          },
+          "steps": 37844,
+          "maxSteps": 27,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 1689,
+          "win": 0.8445,
+          "win95": [
+            0.8235,
+            0.8645
+          ],
+          "delta": 0.0225,
+          "delta95": [
+            0.004,
+            0.041
+          ],
+          "simultaneousLower95": 0.0005,
+          "overall": {
+            "windows": 10181,
+            "true": 4746,
+            "calls": 1004,
+            "caught": 560,
+            "impossible": 3
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8218,
+              "true": 3429,
+              "calls": 129,
+              "caught": 125,
+              "impossible": 2
+            },
+            "block-challenge": {
+              "windows": 1963,
+              "true": 1317,
+              "calls": 875,
+              "caught": 435,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 8218,
+              "true": 3429,
+              "calls": 129,
+              "caught": 125,
+              "impossible": 2
+            },
+            "block-challenge/assassinate": {
+              "windows": 553,
+              "true": 308,
+              "calls": 553,
+              "caught": 245,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1410,
+              "true": 1009,
+              "calls": 322,
+              "caught": 190,
+              "impossible": 1
+            }
+          },
+          "steps": 61883,
+          "maxSteps": 81,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 1624,
+          "win": 0.812,
+          "win95": [
+            0.792,
+            0.8315
+          ],
+          "delta": -0.01,
+          "delta95": [
+            -0.0285,
+            0.008
+          ],
+          "simultaneousLower95": -0.033,
+          "overall": {
+            "windows": 14155,
+            "true": 6537,
+            "calls": 331,
+            "caught": 216,
+            "impossible": 7
+          },
+          "phases": {
+            "challenge": {
+              "windows": 10539,
+              "true": 4259,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge": {
+              "windows": 3616,
+              "true": 2278,
+              "calls": 325,
+              "caught": 210,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 10539,
+              "true": 4259,
+              "calls": 6,
+              "caught": 6,
+              "impossible": 6
+            },
+            "block-challenge/assassinate": {
+              "windows": 1077,
+              "true": 669,
+              "calls": 324,
+              "caught": 209,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2539,
+              "true": 1609,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 86455,
+          "maxSteps": 101,
+          "aboveSensitivityCap": 0
+        },
+        "action": {
+          "games": 2000,
+          "wins": 1622,
+          "win": 0.811,
+          "win95": [
+            0.789,
+            0.832
+          ],
+          "delta": -0.011,
+          "delta95": [
+            -0.031,
+            0.0085
+          ],
+          "simultaneousLower95": -0.0355,
+          "overall": {
+            "windows": 12329,
+            "true": 5573,
+            "calls": 563,
+            "caught": 255,
+            "impossible": 38
+          },
+          "phases": {
+            "challenge": {
+              "windows": 9470,
+              "true": 3819,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 28
+            },
+            "block-challenge": {
+              "windows": 2859,
+              "true": 1754,
+              "calls": 563,
+              "caught": 255,
+              "impossible": 10
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 9470,
+              "true": 3819,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 28
+            },
+            "block-challenge/assassinate": {
+              "windows": 563,
+              "true": 308,
+              "calls": 563,
+              "caught": 255,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2296,
+              "true": 1446,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 10
+            }
+          },
+          "steps": 74385,
+          "maxSteps": 101,
+          "aboveSensitivityCap": 0
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 1484,
+          "win": 0.742,
+          "win95": [
+            0.7195,
+            0.765
+          ],
+          "delta": -0.08,
+          "delta95": [
+            -0.103,
+            -0.057
+          ],
+          "simultaneousLower95": -0.108,
+          "overall": {
+            "windows": 11461,
+            "true": 5130,
+            "calls": 1130,
+            "caught": 602,
+            "impossible": 3
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8801,
+              "true": 3466,
+              "calls": 869,
+              "caught": 505,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 2660,
+              "true": 1664,
+              "calls": 261,
+              "caught": 97,
+              "impossible": 2
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 8801,
+              "true": 3466,
+              "calls": 869,
+              "caught": 505,
+              "impossible": 1
+            },
+            "block-challenge/assassinate": {
+              "windows": 1104,
+              "true": 685,
+              "calls": 100,
+              "caught": 34,
+              "impossible": 1
+            },
+            "block-challenge/steal": {
+              "windows": 1556,
+              "true": 979,
+              "calls": 161,
+              "caught": 63,
+              "impossible": 1
+            }
+          },
+          "steps": 68853,
+          "maxSteps": 110,
+          "aboveSensitivityCap": 0
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 1644,
+          "win": 0.822,
+          "win95": [
+            0.802,
+            0.842
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 10281,
+            "true": 4741,
+            "calls": 859,
+            "caught": 528,
+            "impossible": 1
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8390,
+              "true": 3630,
+              "calls": 325,
+              "caught": 310,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 1891,
+              "true": 1111,
+              "calls": 534,
+              "caught": 218,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/steal": {
+              "windows": 8390,
+              "true": 3630,
+              "calls": 325,
+              "caught": 310,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1327,
+              "true": 760,
+              "calls": 6,
+              "caught": 5,
+              "impossible": 1
+            },
+            "block-challenge/steal": {
+              "windows": 564,
+              "true": 351,
+              "calls": 528,
+              "caught": 213,
+              "impossible": 0
+            }
+          },
+          "steps": 65906,
+          "maxSteps": 86,
+          "aboveSensitivityCap": 0
+        }
+      },
+      "contract": {
+        "original": {
+          "games": 2000,
+          "wins": 1828,
+          "win": 0.914,
+          "win95": [
+            0.899,
+            0.9285
+          ],
+          "delta": 0.0965,
+          "delta95": [
+            0.077,
+            0.117
+          ],
+          "simultaneousLower95": 0.0725,
+          "overall": {
+            "windows": 24325,
+            "true": 7749,
+            "calls": 9,
+            "caught": 9,
+            "impossible": 9
+          },
+          "phases": {
+            "challenge": {
+              "windows": 17987,
+              "true": 4784,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 6338,
+              "true": 2965,
+              "calls": 8,
+              "caught": 8,
+              "impossible": 8
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 9560,
+              "true": 3016,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 8427,
+              "true": 1768,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge/assassinate": {
+              "windows": 3108,
+              "true": 1133,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 3230,
+              "true": 1832,
+              "calls": 8,
+              "caught": 8,
+              "impossible": 8
+            }
+          },
+          "steps": 119693,
+          "maxSteps": 155,
+          "aboveSensitivityCap": 100
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 1828,
+          "win": 0.914,
+          "win95": [
+            0.899,
+            0.9285
+          ],
+          "delta": 0.0965,
+          "delta95": [
+            0.077,
+            0.117
+          ],
+          "simultaneousLower95": 0.0725,
+          "overall": {
+            "windows": 24325,
+            "true": 7749,
+            "calls": 9,
+            "caught": 9,
+            "impossible": 9
+          },
+          "phases": {
+            "challenge": {
+              "windows": 17987,
+              "true": 4784,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 6338,
+              "true": 2965,
+              "calls": 8,
+              "caught": 8,
+              "impossible": 8
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 9560,
+              "true": 3016,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 8427,
+              "true": 1768,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge/assassinate": {
+              "windows": 3108,
+              "true": 1133,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 3230,
+              "true": 1832,
+              "calls": 8,
+              "caught": 8,
+              "impossible": 8
+            }
+          },
+          "steps": 119693,
+          "maxSteps": 155,
+          "aboveSensitivityCap": 100
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 1554,
+          "win": 0.777,
+          "win95": [
+            0.7565,
+            0.798
+          ],
+          "delta": -0.0405,
+          "delta95": [
+            -0.0665,
+            -0.014
+          ],
+          "simultaneousLower95": -0.0725,
+          "overall": {
+            "windows": 4348,
+            "true": 1285,
+            "calls": 4348,
+            "caught": 3063,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 3658,
+              "true": 826,
+              "calls": 3658,
+              "caught": 2832,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 690,
+              "true": 459,
+              "calls": 690,
+              "caught": 231,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3329,
+              "true": 722,
+              "calls": 3329,
+              "caught": 2607,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 329,
+              "true": 104,
+              "calls": 329,
+              "caught": 225,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 206,
+              "true": 92,
+              "calls": 206,
+              "caught": 114,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 484,
+              "true": 367,
+              "calls": 484,
+              "caught": 117,
+              "impossible": 0
+            }
+          },
+          "steps": 19649,
+          "maxSteps": 17,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 1844,
+          "win": 0.922,
+          "win95": [
+            0.9055,
+            0.9375
+          ],
+          "delta": 0.1045,
+          "delta95": [
+            0.082,
+            0.127
+          ],
+          "simultaneousLower95": 0.078,
+          "overall": {
+            "windows": 11957,
+            "true": 4789,
+            "calls": 2391,
+            "caught": 1676,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 9781,
+              "true": 2820,
+              "calls": 1789,
+              "caught": 1469,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2176,
+              "true": 1969,
+              "calls": 602,
+              "caught": 207,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 5163,
+              "true": 1640,
+              "calls": 101,
+              "caught": 92,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 4618,
+              "true": 1180,
+              "calls": 1688,
+              "caught": 1377,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 333,
+              "true": 300,
+              "calls": 333,
+              "caught": 33,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1843,
+              "true": 1669,
+              "calls": 269,
+              "caught": 174,
+              "impossible": 0
+            }
+          },
+          "steps": 54030,
+          "maxSteps": 103,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 1901,
+          "win": 0.9505,
+          "win95": [
+            0.939,
+            0.9615
+          ],
+          "delta": 0.133,
+          "delta95": [
+            0.1115,
+            0.1545
+          ],
+          "simultaneousLower95": 0.107,
+          "overall": {
+            "windows": 17667,
+            "true": 6323,
+            "calls": 1151,
+            "caught": 935,
+            "impossible": 9
+          },
+          "phases": {
+            "challenge": {
+              "windows": 13524,
+              "true": 3662,
+              "calls": 861,
+              "caught": 704,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 4143,
+              "true": 2661,
+              "calls": 290,
+              "caught": 231,
+              "impossible": 8
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 7480,
+              "true": 2257,
+              "calls": 603,
+              "caught": 483,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 6044,
+              "true": 1405,
+              "calls": 258,
+              "caught": 221,
+              "impossible": 1
+            },
+            "block-challenge/assassinate": {
+              "windows": 1144,
+              "true": 873,
+              "calls": 282,
+              "caught": 223,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2999,
+              "true": 1788,
+              "calls": 8,
+              "caught": 8,
+              "impossible": 8
+            }
+          },
+          "steps": 83577,
+          "maxSteps": 155,
+          "aboveSensitivityCap": 28
+        },
+        "action": {
+          "games": 2000,
+          "wins": 1925,
+          "win": 0.9625,
+          "win95": [
+            0.9515,
+            0.9725
+          ],
+          "delta": 0.145,
+          "delta95": [
+            0.1235,
+            0.1665
+          ],
+          "simultaneousLower95": 0.119,
+          "overall": {
+            "windows": 18790,
+            "true": 6539,
+            "calls": 678,
+            "caught": 357,
+            "impossible": 24
+          },
+          "phases": {
+            "challenge": {
+              "windows": 14537,
+              "true": 4159,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 4253,
+              "true": 2380,
+              "calls": 678,
+              "caught": 357,
+              "impossible": 24
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 7940,
+              "true": 2613,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 6597,
+              "true": 1546,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 678,
+              "true": 321,
+              "calls": 678,
+              "caught": 357,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 3575,
+              "true": 2059,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 24
+            }
+          },
+          "steps": 87412,
+          "maxSteps": 121,
+          "aboveSensitivityCap": 25
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 1830,
+          "win": 0.915,
+          "win95": [
+            0.902,
+            0.9275
+          ],
+          "delta": 0.0975,
+          "delta95": [
+            0.078,
+            0.1175
+          ],
+          "simultaneousLower95": 0.073,
+          "overall": {
+            "windows": 16829,
+            "true": 5588,
+            "calls": 1675,
+            "caught": 1124,
+            "impossible": 2
+          },
+          "phases": {
+            "challenge": {
+              "windows": 13018,
+              "true": 3422,
+              "calls": 1295,
+              "caught": 962,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 3811,
+              "true": 2166,
+              "calls": 380,
+              "caught": 162,
+              "impossible": 2
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 7166,
+              "true": 2231,
+              "calls": 712,
+              "caught": 508,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 5852,
+              "true": 1191,
+              "calls": 583,
+              "caught": 454,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1608,
+              "true": 720,
+              "calls": 163,
+              "caught": 93,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2203,
+              "true": 1446,
+              "calls": 217,
+              "caught": 69,
+              "impossible": 2
+            }
+          },
+          "steps": 78441,
+          "maxSteps": 155,
+          "aboveSensitivityCap": 7
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 1635,
+          "win": 0.8175,
+          "win95": [
+            0.798,
+            0.8365
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 13245,
+            "true": 4650,
+            "calls": 1810,
+            "caught": 1122,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 10736,
+              "true": 3193,
+              "calls": 1110,
+              "caught": 904,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2509,
+              "true": 1457,
+              "calls": 700,
+              "caught": 218,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 5924,
+              "true": 1948,
+              "calls": 271,
+              "caught": 171,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 4812,
+              "true": 1245,
+              "calls": 839,
+              "caught": 733,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1054,
+              "true": 794,
+              "calls": 27,
+              "caught": 17,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1455,
+              "true": 663,
+              "calls": 673,
+              "caught": 201,
+              "impossible": 0
+            }
+          },
+          "steps": 64103,
+          "maxSteps": 136,
+          "aboveSensitivityCap": 15
+        }
+      },
+      "skeptic": {
+        "original": {
+          "games": 2000,
+          "wins": 837,
+          "win": 0.4185,
+          "win95": [
+            0.392,
+            0.4455
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.0265,
+            0.048
+          ],
+          "simultaneousLower95": 0.024,
+          "overall": {
+            "windows": 1602,
+            "true": 1602,
+            "calls": 0,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1486,
+              "true": 1486,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 327,
+              "true": 327,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1144,
+              "true": 1144,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 20024,
+          "maxSteps": 16,
+          "aboveSensitivityCap": 0
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 837,
+          "win": 0.4185,
+          "win95": [
+            0.392,
+            0.4455
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.0265,
+            0.048
+          ],
+          "simultaneousLower95": 0.024,
+          "overall": {
+            "windows": 1602,
+            "true": 1602,
+            "calls": 0,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1486,
+              "true": 1486,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 327,
+              "true": 327,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1144,
+              "true": 1144,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 20024,
+          "maxSteps": 16,
+          "aboveSensitivityCap": 0
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 618,
+          "win": 0.309,
+          "win95": [
+            0.2855,
+            0.332
+          ],
+          "delta": -0.073,
+          "delta95": [
+            -0.0855,
+            -0.061
+          ],
+          "simultaneousLower95": -0.088,
+          "overall": {
+            "windows": 1520,
+            "true": 1520,
+            "calls": 547,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1404,
+              "true": 1404,
+              "calls": 431,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 335,
+              "true": 335,
+              "calls": 46,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1054,
+              "true": 1054,
+              "calls": 370,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 15,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 19350,
+          "maxSteps": 14,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 771,
+          "win": 0.3855,
+          "win95": [
+            0.3605,
+            0.41
+          ],
+          "delta": 0.0035,
+          "delta95": [
+            0.0005,
+            0.007
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 1524,
+            "true": 1524,
+            "calls": 174,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1408,
+              "true": 1408,
+              "calls": 58,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 335,
+              "true": 335,
+              "calls": 46,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1058,
+              "true": 1058,
+              "calls": 11,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 1,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 19787,
+          "maxSteps": 14,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 837,
+          "win": 0.4185,
+          "win95": [
+            0.392,
+            0.4455
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.0265,
+            0.048
+          ],
+          "simultaneousLower95": 0.024,
+          "overall": {
+            "windows": 1597,
+            "true": 1597,
+            "calls": 40,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1481,
+              "true": 1481,
+              "calls": 40,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 327,
+              "true": 327,
+              "calls": 33,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1139,
+              "true": 1139,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 7,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 19983,
+          "maxSteps": 14,
+          "aboveSensitivityCap": 0
+        },
+        "action": {
+          "games": 2000,
+          "wins": 837,
+          "win": 0.4185,
+          "win95": [
+            0.392,
+            0.4455
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.0265,
+            0.048
+          ],
+          "simultaneousLower95": 0.024,
+          "overall": {
+            "windows": 1602,
+            "true": 1602,
+            "calls": 0,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1486,
+              "true": 1486,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 327,
+              "true": 327,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1144,
+              "true": 1144,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 20024,
+          "maxSteps": 16,
+          "aboveSensitivityCap": 0
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 786,
+          "win": 0.393,
+          "win95": [
+            0.368,
+            0.418
+          ],
+          "delta": 0.011,
+          "delta95": [
+            -0.0005,
+            0.023
+          ],
+          "simultaneousLower95": -0.003,
+          "overall": {
+            "windows": 1561,
+            "true": 1561,
+            "calls": 181,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1445,
+              "true": 1445,
+              "calls": 167,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 14,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 323,
+              "true": 323,
+              "calls": 44,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1108,
+              "true": 1108,
+              "calls": 120,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 14,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 14,
+              "true": 14,
+              "calls": 3,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 19625,
+          "maxSteps": 16,
+          "aboveSensitivityCap": 0
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 764,
+          "win": 0.382,
+          "win95": [
+            0.357,
+            0.407
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 1520,
+            "true": 1520,
+            "calls": 234,
+            "caught": 0,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 1404,
+              "true": 1404,
+              "calls": 118,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/exchange": {
+              "windows": 335,
+              "true": 335,
+              "calls": 68,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 1054,
+              "true": 1054,
+              "calls": 35,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 116,
+              "true": 116,
+              "calls": 116,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 15,
+              "true": 15,
+              "calls": 15,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 19668,
+          "maxSteps": 14,
+          "aboveSensitivityCap": 0
+        }
+      },
+      "switch": {
+        "original": {
+          "games": 2000,
+          "wins": 1872,
+          "win": 0.936,
+          "win95": [
+            0.9235,
+            0.948
+          ],
+          "delta": 0.0785,
+          "delta95": [
+            0.0625,
+            0.095
+          ],
+          "simultaneousLower95": 0.0595,
+          "overall": {
+            "windows": 12067,
+            "true": 6605,
+            "calls": 1,
+            "caught": 1,
+            "impossible": 1
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8534,
+              "true": 3855,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 3533,
+              "true": 2750,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 5202,
+              "true": 3347,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 3332,
+              "true": 508,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1327,
+              "true": 1047,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2206,
+              "true": 1703,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 89754,
+          "maxSteps": 131,
+          "aboveSensitivityCap": 9
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 1872,
+          "win": 0.936,
+          "win95": [
+            0.9235,
+            0.948
+          ],
+          "delta": 0.0785,
+          "delta95": [
+            0.0625,
+            0.095
+          ],
+          "simultaneousLower95": 0.0595,
+          "overall": {
+            "windows": 12067,
+            "true": 6605,
+            "calls": 1,
+            "caught": 1,
+            "impossible": 1
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8534,
+              "true": 3855,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 3533,
+              "true": 2750,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 5202,
+              "true": 3347,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 3332,
+              "true": 508,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1327,
+              "true": 1047,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2206,
+              "true": 1703,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 89754,
+          "maxSteps": 131,
+          "aboveSensitivityCap": 9
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 1440,
+          "win": 0.72,
+          "win95": [
+            0.697,
+            0.744
+          ],
+          "delta": -0.1375,
+          "delta95": [
+            -0.1625,
+            -0.113
+          ],
+          "simultaneousLower95": -0.1685,
+          "overall": {
+            "windows": 3238,
+            "true": 1547,
+            "calls": 3238,
+            "caught": 1691,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 2571,
+              "true": 893,
+              "calls": 2571,
+              "caught": 1678,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 667,
+              "true": 654,
+              "calls": 667,
+              "caught": 13,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2310,
+              "true": 788,
+              "calls": 2310,
+              "caught": 1522,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 261,
+              "true": 105,
+              "calls": 261,
+              "caught": 156,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 260,
+              "true": 247,
+              "calls": 260,
+              "caught": 13,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 407,
+              "true": 407,
+              "calls": 407,
+              "caught": 0,
+              "impossible": 0
+            }
+          },
+          "steps": 29436,
+          "maxSteps": 24,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 1812,
+          "win": 0.906,
+          "win95": [
+            0.8895,
+            0.9225
+          ],
+          "delta": 0.0485,
+          "delta95": [
+            0.0285,
+            0.0695
+          ],
+          "simultaneousLower95": 0.0235,
+          "overall": {
+            "windows": 8517,
+            "true": 4667,
+            "calls": 2299,
+            "caught": 1541,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 6282,
+              "true": 2753,
+              "calls": 1505,
+              "caught": 1220,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2235,
+              "true": 1914,
+              "calls": 794,
+              "caught": 321,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3760,
+              "true": 2245,
+              "calls": 77,
+              "caught": 63,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 2522,
+              "true": 508,
+              "calls": 1428,
+              "caught": 1157,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 405,
+              "true": 314,
+              "calls": 405,
+              "caught": 91,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1830,
+              "true": 1600,
+              "calls": 389,
+              "caught": 230,
+              "impossible": 0
+            }
+          },
+          "steps": 55421,
+          "maxSteps": 103,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 1910,
+          "win": 0.955,
+          "win95": [
+            0.9435,
+            0.9655
+          ],
+          "delta": 0.0975,
+          "delta95": [
+            0.0815,
+            0.1145
+          ],
+          "simultaneousLower95": 0.0775,
+          "overall": {
+            "windows": 10415,
+            "true": 6000,
+            "calls": 977,
+            "caught": 789,
+            "impossible": 1
+          },
+          "phases": {
+            "challenge": {
+              "windows": 7438,
+              "true": 3548,
+              "calls": 786,
+              "caught": 680,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2977,
+              "true": 2452,
+              "calls": 191,
+              "caught": 109,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 4813,
+              "true": 3066,
+              "calls": 571,
+              "caught": 493,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 2625,
+              "true": 482,
+              "calls": 215,
+              "caught": 187,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 911,
+              "true": 803,
+              "calls": 190,
+              "caught": 108,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2066,
+              "true": 1649,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            }
+          },
+          "steps": 74000,
+          "maxSteps": 131,
+          "aboveSensitivityCap": 9
+        },
+        "action": {
+          "games": 2000,
+          "wins": 1935,
+          "win": 0.9675,
+          "win95": [
+            0.9575,
+            0.977
+          ],
+          "delta": 0.11,
+          "delta95": [
+            0.092,
+            0.1275
+          ],
+          "simultaneousLower95": 0.0885,
+          "overall": {
+            "windows": 10961,
+            "true": 5906,
+            "calls": 556,
+            "caught": 227,
+            "impossible": 2
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8055,
+              "true": 3711,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2906,
+              "true": 2195,
+              "calls": 556,
+              "caught": 227,
+              "impossible": 2
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 4871,
+              "true": 3156,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 3184,
+              "true": 555,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 556,
+              "true": 329,
+              "calls": 556,
+              "caught": 227,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2350,
+              "true": 1866,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 2
+            }
+          },
+          "steps": 78900,
+          "maxSteps": 108,
+          "aboveSensitivityCap": 0
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 1809,
+          "win": 0.9045,
+          "win95": [
+            0.889,
+            0.919
+          ],
+          "delta": 0.047,
+          "delta95": [
+            0.0305,
+            0.0635
+          ],
+          "simultaneousLower95": 0.0275,
+          "overall": {
+            "windows": 9999,
+            "true": 5311,
+            "calls": 1006,
+            "caught": 508,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 7229,
+              "true": 3069,
+              "calls": 746,
+              "caught": 455,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2770,
+              "true": 2242,
+              "calls": 260,
+              "caught": 53,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 4411,
+              "true": 2589,
+              "calls": 445,
+              "caught": 213,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 2818,
+              "true": 480,
+              "calls": 301,
+              "caught": 242,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 1059,
+              "true": 836,
+              "calls": 91,
+              "caught": 23,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1711,
+              "true": 1406,
+              "calls": 169,
+              "caught": 30,
+              "impossible": 0
+            }
+          },
+          "steps": 74876,
+          "maxSteps": 130,
+          "aboveSensitivityCap": 1
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 1715,
+          "win": 0.8575,
+          "win95": [
+            0.84,
+            0.8745
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 7223,
+            "true": 3774,
+            "calls": 1930,
+            "caught": 1380,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 5515,
+              "true": 2323,
+              "calls": 1521,
+              "caught": 1340,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 1708,
+              "true": 1451,
+              "calls": 409,
+              "caught": 40,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3733,
+              "true": 2025,
+              "calls": 776,
+              "caught": 620,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 1782,
+              "true": 298,
+              "calls": 745,
+              "caught": 720,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 916,
+              "true": 800,
+              "calls": 63,
+              "caught": 24,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 792,
+              "true": 651,
+              "calls": 346,
+              "caught": 16,
+              "impossible": 0
+            }
+          },
+          "steps": 52527,
+          "maxSteps": 107,
+          "aboveSensitivityCap": 0
+        }
+      },
+      "imitation": {
+        "original": {
+          "games": 2000,
+          "wins": 1569,
+          "win": 0.7845,
+          "win95": [
+            0.765,
+            0.803
+          ],
+          "delta": 0.0355,
+          "delta95": [
+            0.01,
+            0.0615
+          ],
+          "simultaneousLower95": 0.003,
+          "overall": {
+            "windows": 13207,
+            "true": 9972,
+            "calls": 5,
+            "caught": 5,
+            "impossible": 5
+          },
+          "phases": {
+            "challenge": {
+              "windows": 10018,
+              "true": 7954,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 3189,
+              "true": 2018,
+              "calls": 4,
+              "caught": 4,
+              "impossible": 4
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 4076,
+              "true": 3057,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 517,
+              "true": 280,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "challenge/steal": {
+              "windows": 4661,
+              "true": 4056,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 764,
+              "true": 561,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 946,
+              "true": 673,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2243,
+              "true": 1345,
+              "calls": 4,
+              "caught": 4,
+              "impossible": 4
+            }
+          },
+          "steps": 77501,
+          "maxSteps": 120,
+          "aboveSensitivityCap": 0
+        },
+        "impossibility": {
+          "games": 2000,
+          "wins": 1569,
+          "win": 0.7845,
+          "win95": [
+            0.765,
+            0.803
+          ],
+          "delta": 0.0355,
+          "delta95": [
+            0.01,
+            0.0615
+          ],
+          "simultaneousLower95": 0.003,
+          "overall": {
+            "windows": 13207,
+            "true": 9972,
+            "calls": 5,
+            "caught": 5,
+            "impossible": 5
+          },
+          "phases": {
+            "challenge": {
+              "windows": 10018,
+              "true": 7954,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 3189,
+              "true": 2018,
+              "calls": 4,
+              "caught": 4,
+              "impossible": 4
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 4076,
+              "true": 3057,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 517,
+              "true": 280,
+              "calls": 1,
+              "caught": 1,
+              "impossible": 1
+            },
+            "challenge/steal": {
+              "windows": 4661,
+              "true": 4056,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 764,
+              "true": 561,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 946,
+              "true": 673,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2243,
+              "true": 1345,
+              "calls": 4,
+              "caught": 4,
+              "impossible": 4
+            }
+          },
+          "steps": 77501,
+          "maxSteps": 120,
+          "aboveSensitivityCap": 0
+        },
+        "prior-ev": {
+          "games": 2000,
+          "wins": 980,
+          "win": 0.49,
+          "win95": [
+            0.4645,
+            0.5145
+          ],
+          "delta": -0.259,
+          "delta95": [
+            -0.29,
+            -0.2275
+          ],
+          "simultaneousLower95": -0.2955,
+          "overall": {
+            "windows": 5504,
+            "true": 4014,
+            "calls": 3399,
+            "caught": 1165,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 4649,
+              "true": 3448,
+              "calls": 2544,
+              "caught": 876,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 855,
+              "true": 566,
+              "calls": 855,
+              "caught": 289,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 1485,
+              "true": 855,
+              "calls": 1485,
+              "caught": 630,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 2575,
+              "true": 2206,
+              "calls": 773,
+              "caught": 157,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 224,
+              "true": 178,
+              "calls": 224,
+              "caught": 46,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 286,
+              "true": 202,
+              "calls": 286,
+              "caught": 84,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 365,
+              "true": 209,
+              "calls": 62,
+              "caught": 43,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 569,
+              "true": 364,
+              "calls": 569,
+              "caught": 205,
+              "impossible": 0
+            }
+          },
+          "steps": 34479,
+          "maxSteps": 39,
+          "aboveSensitivityCap": 0
+        },
+        "bayes-ev": {
+          "games": 2000,
+          "wins": 1571,
+          "win": 0.7855,
+          "win95": [
+            0.7645,
+            0.805
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.013,
+            0.06
+          ],
+          "simultaneousLower95": 0.008,
+          "overall": {
+            "windows": 10006,
+            "true": 7620,
+            "calls": 1082,
+            "caught": 569,
+            "impossible": 1
+          },
+          "phases": {
+            "challenge": {
+              "windows": 7904,
+              "true": 6308,
+              "calls": 290,
+              "caught": 155,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2102,
+              "true": 1312,
+              "calls": 792,
+              "caught": 414,
+              "impossible": 1
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3202,
+              "true": 2397,
+              "calls": 34,
+              "caught": 18,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 450,
+              "true": 272,
+              "calls": 67,
+              "caught": 52,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 3624,
+              "true": 3154,
+              "calls": 13,
+              "caught": 8,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 628,
+              "true": 485,
+              "calls": 176,
+              "caught": 77,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 422,
+              "true": 268,
+              "calls": 422,
+              "caught": 154,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1680,
+              "true": 1044,
+              "calls": 370,
+              "caught": 260,
+              "impossible": 1
+            }
+          },
+          "steps": 58389,
+          "maxSteps": 79,
+          "aboveSensitivityCap": 0
+        },
+        "logistic": {
+          "games": 2000,
+          "wins": 1509,
+          "win": 0.7545,
+          "win95": [
+            0.734,
+            0.7745
+          ],
+          "delta": 0.0055,
+          "delta95": [
+            -0.022,
+            0.032
+          ],
+          "simultaneousLower95": -0.029,
+          "overall": {
+            "windows": 11911,
+            "true": 9022,
+            "calls": 660,
+            "caught": 436,
+            "impossible": 5
+          },
+          "phases": {
+            "challenge": {
+              "windows": 9044,
+              "true": 7187,
+              "calls": 507,
+              "caught": 337,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 2867,
+              "true": 1835,
+              "calls": 153,
+              "caught": 99,
+              "impossible": 4
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3677,
+              "true": 2745,
+              "calls": 358,
+              "caught": 227,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 487,
+              "true": 277,
+              "calls": 97,
+              "caught": 80,
+              "impossible": 1
+            },
+            "challenge/steal": {
+              "windows": 4179,
+              "true": 3628,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 701,
+              "true": 537,
+              "calls": 52,
+              "caught": 30,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 738,
+              "true": 547,
+              "calls": 149,
+              "caught": 95,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2129,
+              "true": 1288,
+              "calls": 4,
+              "caught": 4,
+              "impossible": 4
+            }
+          },
+          "steps": 69236,
+          "maxSteps": 111,
+          "aboveSensitivityCap": 0
+        },
+        "action": {
+          "games": 2000,
+          "wins": 1571,
+          "win": 0.7855,
+          "win95": [
+            0.765,
+            0.8045
+          ],
+          "delta": 0.0365,
+          "delta95": [
+            0.011,
+            0.0625
+          ],
+          "simultaneousLower95": 0.004,
+          "overall": {
+            "windows": 11484,
+            "true": 8661,
+            "calls": 433,
+            "caught": 162,
+            "impossible": 9
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8935,
+              "true": 7091,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 1
+            },
+            "block-challenge": {
+              "windows": 2549,
+              "true": 1570,
+              "calls": 433,
+              "caught": 162,
+              "impossible": 8
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3699,
+              "true": 2786,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 472,
+              "true": 266,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 1
+            },
+            "challenge/steal": {
+              "windows": 4063,
+              "true": 3514,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 701,
+              "true": 525,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 433,
+              "true": 271,
+              "calls": 433,
+              "caught": 162,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 2116,
+              "true": 1299,
+              "calls": 0,
+              "caught": 0,
+              "impossible": 8
+            }
+          },
+          "steps": 66915,
+          "maxSteps": 108,
+          "aboveSensitivityCap": 0
+        },
+        "rate": {
+          "games": 2000,
+          "wins": 1330,
+          "win": 0.665,
+          "win95": [
+            0.64,
+            0.689
+          ],
+          "delta": -0.084,
+          "delta95": [
+            -0.113,
+            -0.055
+          ],
+          "simultaneousLower95": -0.1185,
+          "overall": {
+            "windows": 10534,
+            "true": 7762,
+            "calls": 1064,
+            "caught": 289,
+            "impossible": 3
+          },
+          "phases": {
+            "challenge": {
+              "windows": 8203,
+              "true": 6316,
+              "calls": 829,
+              "caught": 194,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 2331,
+              "true": 1446,
+              "calls": 235,
+              "caught": 95,
+              "impossible": 3
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 3339,
+              "true": 2423,
+              "calls": 340,
+              "caught": 98,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 510,
+              "true": 271,
+              "calls": 59,
+              "caught": 17,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 3678,
+              "true": 3115,
+              "calls": 373,
+              "caught": 64,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 676,
+              "true": 507,
+              "calls": 57,
+              "caught": 15,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 678,
+              "true": 491,
+              "calls": 60,
+              "caught": 17,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 1653,
+              "true": 955,
+              "calls": 175,
+              "caught": 78,
+              "impossible": 3
+            }
+          },
+          "steps": 62129,
+          "maxSteps": 107,
+          "aboveSensitivityCap": 0
+        },
+        "quadratic": {
+          "games": 2000,
+          "wins": 1498,
+          "win": 0.749,
+          "win95": [
+            0.7245,
+            0.7715
+          ],
+          "delta": 0,
+          "delta95": [
+            0,
+            0
+          ],
+          "simultaneousLower95": 0,
+          "overall": {
+            "windows": 8559,
+            "true": 6381,
+            "calls": 1531,
+            "caught": 793,
+            "impossible": 0
+          },
+          "phases": {
+            "challenge": {
+              "windows": 6975,
+              "true": 5451,
+              "calls": 797,
+              "caught": 440,
+              "impossible": 0
+            },
+            "block-challenge": {
+              "windows": 1584,
+              "true": 930,
+              "calls": 734,
+              "caught": 353,
+              "impossible": 0
+            }
+          },
+          "actions": {
+            "challenge/tax": {
+              "windows": 2679,
+              "true": 1918,
+              "calls": 346,
+              "caught": 169,
+              "impossible": 0
+            },
+            "challenge/assassinate": {
+              "windows": 422,
+              "true": 323,
+              "calls": 48,
+              "caught": 30,
+              "impossible": 0
+            },
+            "challenge/steal": {
+              "windows": 3444,
+              "true": 2981,
+              "calls": 242,
+              "caught": 138,
+              "impossible": 0
+            },
+            "block-challenge/assassinate": {
+              "windows": 716,
+              "true": 513,
+              "calls": 61,
+              "caught": 25,
+              "impossible": 0
+            },
+            "challenge/exchange": {
+              "windows": 430,
+              "true": 229,
+              "calls": 161,
+              "caught": 103,
+              "impossible": 0
+            },
+            "block-challenge/steal": {
+              "windows": 868,
+              "true": 417,
+              "calls": 673,
+              "caught": 328,
+              "impossible": 0
+            }
+          },
+          "steps": 52186,
+          "maxSteps": 101,
+          "aboveSensitivityCap": 0
+        }
+      }
+    }
+  },
+  "probes": {
+    "honest-bank": {
+      "matches": 288,
+      "cases": 168,
+      "rolloutSteps": 160320,
+      "rolloutBranches": 5376,
+      "repeatedPairs": 168,
+      "capSensitivityBranches": 0,
+      "models": {
+        "prior": {
+          "n": 168,
+          "brier": 0.44204010910741764,
+          "log": 1.1198050038511032,
+          "bins": [
+            {
+              "n": 17,
+              "predicted": 2.6410256410256396,
+              "truth": 17
+            },
+            {
+              "n": 69,
+              "predicted": 19.98717948717951,
+              "truth": 69
+            },
+            {
+              "n": 82,
+              "predicted": 34.692307692307686,
+              "truth": 82
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 168,
+          "brier": 0.15094081149886485,
+          "log": 0.47574377836154735,
+          "bins": [
+            {
+              "n": 2,
+              "predicted": 0.27227966518956187,
+              "truth": 2
+            },
+            {
+              "n": 21,
+              "predicted": 7.033847699091946,
+              "truth": 21
+            },
+            {
+              "n": 37,
+              "predicted": 20.340882662968276,
+              "truth": 37
+            },
+            {
+              "n": 93,
+              "predicted": 67.81758367912323,
+              "truth": 93
+            },
+            {
+              "n": 15,
+              "predicted": 14.105889663274064,
+              "truth": 15
+            }
+          ]
+        },
+        "logistic": {
+          "n": 168,
+          "brier": 0.1028884887963355,
+          "log": 0.3614340285175278,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 1,
+              "predicted": 0.2779964723672998,
+              "truth": 1
+            },
+            {
+              "n": 46,
+              "predicted": 25.669232966920113,
+              "truth": 46
+            },
+            {
+              "n": 75,
+              "predicted": 52.449082929347846,
+              "truth": 75
+            },
+            {
+              "n": 46,
+              "predicted": 41.03030871471812,
+              "truth": 46
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 168,
+          "call": 79,
+          "pass": 91
+        },
+        "challenge/tax": {
+          "n": 75,
+          "call": 32,
+          "pass": 36
+        },
+        "challenge/tax/true": {
+          "n": 75,
+          "call": 32,
+          "pass": 36
+        },
+        "block-challenge/steal": {
+          "n": 51,
+          "call": 17,
+          "pass": 34
+        },
+        "block-challenge/steal/true": {
+          "n": 51,
+          "call": 17,
+          "pass": 34
+        },
+        "block-challenge/assassinate": {
+          "n": 36,
+          "call": 30,
+          "pass": 15
+        },
+        "block-challenge/assassinate/true": {
+          "n": 36,
+          "call": 30,
+          "pass": 15
+        },
+        "challenge/assassinate": {
+          "n": 6,
+          "call": 0,
+          "pass": 6
+        },
+        "challenge/assassinate/true": {
+          "n": 6,
+          "call": 0,
+          "pass": 6
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.18452380952380953
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.18452380952380953
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.07142857142857142,
+          "advantage95": [
+            -0.19101123595505617,
+            0.04878048780487805
+          ],
+          "regret": 0.25595238095238093
+        },
+        "bayes-ev": {
+          "advantageOverPass": 0.05357142857142857,
+          "advantage95": [
+            -0.013422818791946308,
+            0.12658227848101267
+          ],
+          "regret": 0.13095238095238096
+        },
+        "logistic": {
+          "advantageOverPass": 0.011904761904761904,
+          "advantage95": [
+            -0.018292682926829267,
+            0.047058823529411764
+          ],
+          "regret": 0.17261904761904762
+        },
+        "action": {
+          "advantageOverPass": 0.08928571428571429,
+          "advantage95": [
+            0.03614457831325301,
+            0.1524390243902439
+          ],
+          "regret": 0.09523809523809523
+        },
+        "quadratic": {
+          "advantageOverPass": -0.05357142857142857,
+          "advantage95": [
+            -0.10588235294117647,
+            -0.011363636363636364
+          ],
+          "regret": 0.23809523809523808
+        },
+        "rate": {
+          "advantageOverPass": -0.007142857142857138,
+          "advantage95": [
+            -0.019101123595505608,
+            0.0048780487804878075
+          ],
+          "regret": 0.19166666666666674
+        }
+      }
+    },
+    "raider": {
+      "matches": 288,
+      "cases": 288,
+      "rolloutSteps": 214099,
+      "rolloutBranches": 9216,
+      "repeatedPairs": 240,
+      "capSensitivityBranches": 0,
+      "models": {
+        "prior": {
+          "n": 288,
+          "brier": 0.24361300017349782,
+          "log": 0.6776948119075313,
+          "bins": [
+            {
+              "n": 44,
+              "predicted": 6.884615384615386,
+              "truth": 9
+            },
+            {
+              "n": 118,
+              "predicted": 33.76282051282057,
+              "truth": 39
+            },
+            {
+              "n": 126,
+              "predicted": 53.30769230769216,
+              "truth": 95
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 288,
+          "brier": 0.31235383501230723,
+          "log": 0.8561983777698847,
+          "bins": [
+            {
+              "n": 4,
+              "predicted": 0.2691383453484381,
+              "truth": 0
+            },
+            {
+              "n": 16,
+              "predicted": 5.32777048537314,
+              "truth": 8
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 70,
+              "predicted": 49.13309953135281,
+              "truth": 16
+            },
+            {
+              "n": 198,
+              "predicted": 170.34521867017924,
+              "truth": 119
+            }
+          ]
+        },
+        "logistic": {
+          "n": 288,
+          "brier": 0.4278768548705801,
+          "log": 1.3701015786890303,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 7,
+              "predicted": 1.838528626872795,
+              "truth": 3
+            },
+            {
+              "n": 8,
+              "predicted": 4.206916791631999,
+              "truth": 5
+            },
+            {
+              "n": 5,
+              "predicted": 3.8211736823796505,
+              "truth": 3
+            },
+            {
+              "n": 268,
+              "predicted": 251.46655754792405,
+              "truth": 132
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 288,
+          "call": 157,
+          "pass": 237
+        },
+        "challenge/steal": {
+          "n": 247,
+          "call": 134,
+          "pass": 211
+        },
+        "challenge/steal/false": {
+          "n": 130,
+          "call": 125,
+          "pass": 108.6875
+        },
+        "challenge/steal/true": {
+          "n": 117,
+          "call": 9,
+          "pass": 102.3125
+        },
+        "block-challenge/assassinate": {
+          "n": 15,
+          "call": 8,
+          "pass": 10.5625
+        },
+        "block-challenge/assassinate/true": {
+          "n": 8,
+          "call": 1,
+          "pass": 4.5625
+        },
+        "block-challenge/assassinate/false": {
+          "n": 7,
+          "call": 7,
+          "pass": 6
+        },
+        "block-challenge/steal": {
+          "n": 26,
+          "call": 15,
+          "pass": 15.4375
+        },
+        "block-challenge/steal/false": {
+          "n": 8,
+          "call": 8,
+          "pass": 6
+        },
+        "block-challenge/steal/true": {
+          "n": 18,
+          "call": 7,
+          "pass": 9.4375
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.08702256944444445
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.08702256944444445
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.012369791666666666,
+          "advantage95": [
+            -0.04405381944444445,
+            0.018012152777777776
+          ],
+          "regret": 0.0993923611111111
+        },
+        "bayes-ev": {
+          "advantageOverPass": -0.012369791666666666,
+          "advantage95": [
+            -0.027994791666666668,
+            0.0006510416666666666
+          ],
+          "regret": 0.0993923611111111
+        },
+        "logistic": {
+          "advantageOverPass": -0.008463541666666666,
+          "advantage95": [
+            -0.020833333333333332,
+            0.001953125
+          ],
+          "regret": 0.0954861111111111
+        },
+        "action": {
+          "advantageOverPass": -0.008897569444444444,
+          "advantage95": [
+            -0.023003472222222224,
+            0.0026041666666666665
+          ],
+          "regret": 0.0959201388888889
+        },
+        "quadratic": {
+          "advantageOverPass": -0.0030381944444444445,
+          "advantage95": [
+            -0.029730902777777776,
+            0.024088541666666668
+          ],
+          "regret": 0.0900607638888889
+        },
+        "rate": {
+          "advantageOverPass": -0.027777777777777773,
+          "advantage95": [
+            -0.03522135416666666,
+            -0.02057291666666665
+          ],
+          "regret": 0.11480034722222222
+        }
+      }
+    },
+    "contract": {
+      "matches": 288,
+      "cases": 288,
+      "rolloutSteps": 283696,
+      "rolloutBranches": 9216,
+      "repeatedPairs": 288,
+      "capSensitivityBranches": 192,
+      "models": {
+        "prior": {
+          "n": 288,
+          "brier": 0.2162723890989121,
+          "log": 0.6254029686401449,
+          "bins": [
+            {
+              "n": 55,
+              "predicted": 8.756410256410257,
+              "truth": 14
+            },
+            {
+              "n": 118,
+              "predicted": 32.50641025641029,
+              "truth": 37
+            },
+            {
+              "n": 115,
+              "predicted": 48.65384615384604,
+              "truth": 39
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 288,
+          "brier": 0.29206776687799585,
+          "log": 0.7812218568857018,
+          "bins": [
+            {
+              "n": 4,
+              "predicted": 0.4296029534678691,
+              "truth": 1
+            },
+            {
+              "n": 31,
+              "predicted": 10.281352683493466,
+              "truth": 9
+            },
+            {
+              "n": 113,
+              "predicted": 59.59297113171804,
+              "truth": 24
+            },
+            {
+              "n": 126,
+              "predicted": 91.04092679394597,
+              "truth": 42
+            },
+            {
+              "n": 14,
+              "predicted": 13.165497019055794,
+              "truth": 14
+            }
+          ]
+        },
+        "logistic": {
+          "n": 288,
+          "brier": 0.29861357659790916,
+          "log": 0.7915515737656276,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 16,
+              "predicted": 4.3342116322972055,
+              "truth": 5
+            },
+            {
+              "n": 90,
+              "predicted": 46.139303625811365,
+              "truth": 15
+            },
+            {
+              "n": 152,
+              "predicted": 105.76802862199548,
+              "truth": 41
+            },
+            {
+              "n": 30,
+              "predicted": 27.04512870016102,
+              "truth": 29
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 288,
+          "call": 241,
+          "pass": 261
+        },
+        "challenge/tax": {
+          "n": 181,
+          "call": 162,
+          "pass": 164
+        },
+        "challenge/tax/false": {
+          "n": 139,
+          "call": 138,
+          "pass": 125
+        },
+        "challenge/assassinate": {
+          "n": 52,
+          "call": 44,
+          "pass": 49
+        },
+        "challenge/assassinate/false": {
+          "n": 44,
+          "call": 43,
+          "pass": 41
+        },
+        "challenge/assassinate/true": {
+          "n": 8,
+          "call": 1,
+          "pass": 8
+        },
+        "block-challenge/steal": {
+          "n": 39,
+          "call": 20,
+          "pass": 35
+        },
+        "block-challenge/steal/true": {
+          "n": 33,
+          "call": 14,
+          "pass": 29
+        },
+        "block-challenge/assassinate": {
+          "n": 16,
+          "call": 15,
+          "pass": 13
+        },
+        "block-challenge/assassinate/true": {
+          "n": 7,
+          "call": 6,
+          "pass": 5
+        },
+        "block-challenge/assassinate/false": {
+          "n": 9,
+          "call": 9,
+          "pass": 8
+        },
+        "challenge/tax/true": {
+          "n": 42,
+          "call": 24,
+          "pass": 39
+        },
+        "block-challenge/steal/false": {
+          "n": 6,
+          "call": 6,
+          "pass": 6
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.06597222222222222
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.06597222222222222
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.06944444444444445,
+          "advantage95": [
+            -0.12152777777777778,
+            -0.017361111111111112
+          ],
+          "regret": 0.13541666666666666
+        },
+        "bayes-ev": {
+          "advantageOverPass": 0.006944444444444444,
+          "advantage95": [
+            0,
+            0.017361111111111112
+          ],
+          "regret": 0.059027777777777776
+        },
+        "logistic": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            -0.010416666666666666,
+            0.010416666666666666
+          ],
+          "regret": 0.06597222222222222
+        },
+        "action": {
+          "advantageOverPass": 0.006944444444444444,
+          "advantage95": [
+            0,
+            0.017361111111111112
+          ],
+          "regret": 0.059027777777777776
+        },
+        "quadratic": {
+          "advantageOverPass": -0.041666666666666664,
+          "advantage95": [
+            -0.06944444444444445,
+            -0.013888888888888888
+          ],
+          "regret": 0.1076388888888889
+        },
+        "rate": {
+          "advantageOverPass": -0.006944444444444443,
+          "advantage95": [
+            -0.012152777777777778,
+            -0.0017361111111111084
+          ],
+          "regret": 0.0729166666666667
+        }
+      }
+    },
+    "skeptic": {
+      "matches": 288,
+      "cases": 168,
+      "rolloutSteps": 33104,
+      "rolloutBranches": 5376,
+      "repeatedPairs": 168,
+      "capSensitivityBranches": 0,
+      "models": {
+        "prior": {
+          "n": 168,
+          "brier": 0.43711941548480077,
+          "log": 1.1063206129715093,
+          "bins": [
+            {
+              "n": 16,
+              "predicted": 2.6410256410256396,
+              "truth": 16
+            },
+            {
+              "n": 60,
+              "predicted": 16.43589743589745,
+              "truth": 60
+            },
+            {
+              "n": 92,
+              "predicted": 38.923076923076884,
+              "truth": 92
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 168,
+          "brier": 0.103642481546196,
+          "log": 0.3517666629953661,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 17,
+              "predicted": 4.504903078326896,
+              "truth": 17
+            },
+            {
+              "n": 1,
+              "predicted": 0.5795971742753679,
+              "truth": 1
+            },
+            {
+              "n": 60,
+              "predicted": 40.61881897558718,
+              "truth": 60
+            },
+            {
+              "n": 90,
+              "predicted": 78.5606853221431,
+              "truth": 90
+            }
+          ]
+        },
+        "logistic": {
+          "n": 168,
+          "brier": 0.042927281825312,
+          "log": 0.1763567912591104,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 15,
+              "predicted": 7.906847195962734,
+              "truth": 15
+            },
+            {
+              "n": 26,
+              "predicted": 17.191212233867542,
+              "truth": 26
+            },
+            {
+              "n": 127,
+              "predicted": 118.2288942971295,
+              "truth": 127
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 168,
+          "call": 13,
+          "pass": 65
+        },
+        "challenge/steal": {
+          "n": 118,
+          "call": 10,
+          "pass": 47
+        },
+        "challenge/steal/true": {
+          "n": 118,
+          "call": 10,
+          "pass": 47
+        },
+        "challenge/exchange": {
+          "n": 37,
+          "call": 2,
+          "pass": 9
+        },
+        "challenge/exchange/true": {
+          "n": 37,
+          "call": 2,
+          "pass": 9
+        },
+        "block-challenge/steal": {
+          "n": 12,
+          "call": 1,
+          "pass": 9
+        },
+        "block-challenge/steal/true": {
+          "n": 12,
+          "call": 1,
+          "pass": 9
+        },
+        "challenge/assassinate": {
+          "n": 1,
+          "call": 0,
+          "pass": 0
+        },
+        "challenge/assassinate/true": {
+          "n": 1,
+          "call": 0,
+          "pass": 0
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.03571428571428571
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.03571428571428571
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.16071428571428573,
+          "advantage95": [
+            -0.21739130434782608,
+            -0.10843373493975904
+          ],
+          "regret": 0.19642857142857142
+        },
+        "bayes-ev": {
+          "advantageOverPass": -0.047619047619047616,
+          "advantage95": [
+            -0.08982035928143713,
+            -0.011764705882352941
+          ],
+          "regret": 0.08333333333333333
+        },
+        "logistic": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.03571428571428571
+        },
+        "action": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.03571428571428571
+        },
+        "quadratic": {
+          "advantageOverPass": -0.05357142857142857,
+          "advantage95": [
+            -0.0962566844919786,
+            -0.013793103448275862
+          ],
+          "regret": 0.08928571428571429
+        },
+        "rate": {
+          "advantageOverPass": -0.030952380952380953,
+          "advantage95": [
+            -0.0398843930635838,
+            -0.02222222222222222
+          ],
+          "regret": 0.06666666666666665
+        }
+      }
+    },
+    "switch": {
+      "matches": 288,
+      "cases": 288,
+      "rolloutSteps": 203408,
+      "rolloutBranches": 9216,
+      "repeatedPairs": 288,
+      "capSensitivityBranches": 0,
+      "models": {
+        "prior": {
+          "n": 288,
+          "brier": 0.22950766810943135,
+          "log": 0.6493563269258105,
+          "bins": [
+            {
+              "n": 42,
+              "predicted": 6.506410256410258,
+              "truth": 9
+            },
+            {
+              "n": 133,
+              "predicted": 36.30128205128209,
+              "truth": 48
+            },
+            {
+              "n": 113,
+              "predicted": 47.8076923076922,
+              "truth": 54
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 288,
+          "brier": 0.2702637117307185,
+          "log": 0.7335885430351166,
+          "bins": [
+            {
+              "n": 5,
+              "predicted": 0.4507864091513953,
+              "truth": 0
+            },
+            {
+              "n": 16,
+              "predicted": 5.638468057105388,
+              "truth": 10
+            },
+            {
+              "n": 130,
+              "predicted": 68.40598963860532,
+              "truth": 31
+            },
+            {
+              "n": 125,
+              "predicted": 91.06465100109422,
+              "truth": 58
+            },
+            {
+              "n": 12,
+              "predicted": 11.284711730619252,
+              "truth": 12
+            }
+          ]
+        },
+        "logistic": {
+          "n": 288,
+          "brier": 0.2556840377310803,
+          "log": 0.698608745038574,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 28,
+              "predicted": 9.889229871580364,
+              "truth": 3
+            },
+            {
+              "n": 110,
+              "predicted": 58.820566558982726,
+              "truth": 32
+            },
+            {
+              "n": 121,
+              "predicted": 85.31400188724007,
+              "truth": 47
+            },
+            {
+              "n": 29,
+              "predicted": 26.21504028015257,
+              "truth": 29
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 288,
+          "call": 235,
+          "pass": 266
+        },
+        "challenge/assassinate": {
+          "n": 42,
+          "call": 35,
+          "pass": 36
+        },
+        "challenge/assassinate/false": {
+          "n": 33,
+          "call": 31,
+          "pass": 27
+        },
+        "challenge/tax": {
+          "n": 193,
+          "call": 169,
+          "pass": 188
+        },
+        "challenge/tax/false": {
+          "n": 140,
+          "call": 140,
+          "pass": 137
+        },
+        "challenge/tax/true": {
+          "n": 53,
+          "call": 29,
+          "pass": 51
+        },
+        "challenge/assassinate/true": {
+          "n": 9,
+          "call": 4,
+          "pass": 9
+        },
+        "block-challenge/assassinate": {
+          "n": 22,
+          "call": 19,
+          "pass": 15
+        },
+        "block-challenge/assassinate/true": {
+          "n": 19,
+          "call": 16,
+          "pass": 12
+        },
+        "block-challenge/steal": {
+          "n": 31,
+          "call": 12,
+          "pass": 27
+        },
+        "block-challenge/steal/true": {
+          "n": 30,
+          "call": 11,
+          "pass": 26
+        },
+        "block-challenge/assassinate/false": {
+          "n": 3,
+          "call": 3,
+          "pass": 3
+        },
+        "block-challenge/steal/false": {
+          "n": 1,
+          "call": 1,
+          "pass": 1
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.04861111111111111
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.04861111111111111
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.1076388888888889,
+          "advantage95": [
+            -0.16319444444444445,
+            -0.052083333333333336
+          ],
+          "regret": 0.15625
+        },
+        "bayes-ev": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            -0.020833333333333332,
+            0.020833333333333332
+          ],
+          "regret": 0.04861111111111111
+        },
+        "logistic": {
+          "advantageOverPass": 0.006944444444444444,
+          "advantage95": [
+            -0.006944444444444444,
+            0.020833333333333332
+          ],
+          "regret": 0.041666666666666664
+        },
+        "action": {
+          "advantageOverPass": 0.013888888888888888,
+          "advantage95": [
+            0,
+            0.03125
+          ],
+          "regret": 0.034722222222222224
+        },
+        "quadratic": {
+          "advantageOverPass": -0.04861111111111111,
+          "advantage95": [
+            -0.0798611111111111,
+            -0.020833333333333332
+          ],
+          "regret": 0.09722222222222222
+        },
+        "rate": {
+          "advantageOverPass": -0.010763888888888887,
+          "advantage95": [
+            -0.016319444444444445,
+            -0.005208333333333332
+          ],
+          "regret": 0.05937499999999998
+        }
+      }
+    },
+    "imitation": {
+      "matches": 288,
+      "cases": 288,
+      "rolloutSteps": 175563,
+      "rolloutBranches": 9216,
+      "repeatedPairs": 94,
+      "capSensitivityBranches": 2,
+      "models": {
+        "prior": {
+          "n": 288,
+          "brier": 0.33706166333369886,
+          "log": 0.8879618297956853,
+          "bins": [
+            {
+              "n": 34,
+              "predicted": 5.352564102564102,
+              "truth": 17
+            },
+            {
+              "n": 108,
+              "predicted": 30.051282051282087,
+              "truth": 74
+            },
+            {
+              "n": 146,
+              "predicted": 61.76923076923055,
+              "truth": 113
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            }
+          ]
+        },
+        "bayes": {
+          "n": 288,
+          "brier": 0.2033850207099237,
+          "log": 0.5941458046802934,
+          "bins": [
+            {
+              "n": 3,
+              "predicted": 0.2924979546141942,
+              "truth": 2
+            },
+            {
+              "n": 24,
+              "predicted": 6.729126433217985,
+              "truth": 11
+            },
+            {
+              "n": 51,
+              "predicted": 27.352499518862306,
+              "truth": 36
+            },
+            {
+              "n": 107,
+              "predicted": 77.0065903833413,
+              "truth": 66
+            },
+            {
+              "n": 103,
+              "predicted": 90.50962294236862,
+              "truth": 89
+            }
+          ]
+        },
+        "logistic": {
+          "n": 288,
+          "brier": 0.20938233055512,
+          "log": 0.626575653509022,
+          "bins": [
+            {
+              "n": 0,
+              "predicted": 0,
+              "truth": 0
+            },
+            {
+              "n": 7,
+              "predicted": 2.147749154564639,
+              "truth": 3
+            },
+            {
+              "n": 45,
+              "predicted": 23.274525807502442,
+              "truth": 30
+            },
+            {
+              "n": 86,
+              "predicted": 60.23104127730925,
+              "truth": 52
+            },
+            {
+              "n": 150,
+              "predicted": 139.95941779959784,
+              "truth": 119
+            }
+          ]
+        }
+      },
+      "actions": {
+        "all": {
+          "n": 288,
+          "call": 124.8125,
+          "pass": 209.875
+        },
+        "challenge/steal": {
+          "n": 118,
+          "call": 42.8125,
+          "pass": 97.25
+        },
+        "challenge/steal/true": {
+          "n": 99,
+          "call": 24,
+          "pass": 83.25
+        },
+        "challenge/tax": {
+          "n": 97,
+          "call": 49.3125,
+          "pass": 64.875
+        },
+        "challenge/tax/false": {
+          "n": 39,
+          "call": 37.6875,
+          "pass": 33.125
+        },
+        "challenge/assassinate": {
+          "n": 12,
+          "call": 1.6875,
+          "pass": 9.4375
+        },
+        "challenge/assassinate/true": {
+          "n": 11,
+          "call": 0.6875,
+          "pass": 8.4375
+        },
+        "challenge/exchange": {
+          "n": 18,
+          "call": 9.0625,
+          "pass": 13.0625
+        },
+        "challenge/exchange/true": {
+          "n": 11,
+          "call": 2.0625,
+          "pass": 6.8125
+        },
+        "challenge/tax/true": {
+          "n": 58,
+          "call": 11.625,
+          "pass": 31.75
+        },
+        "challenge/steal/false": {
+          "n": 19,
+          "call": 18.8125,
+          "pass": 14
+        },
+        "block-challenge/steal": {
+          "n": 36,
+          "call": 18.6875,
+          "pass": 20.5625
+        },
+        "block-challenge/steal/true": {
+          "n": 19,
+          "call": 3.125,
+          "pass": 10.0625
+        },
+        "block-challenge/assassinate": {
+          "n": 7,
+          "call": 3.25,
+          "pass": 4.6875
+        },
+        "block-challenge/assassinate/true": {
+          "n": 6,
+          "call": 2.25,
+          "pass": 3.6875
+        },
+        "block-challenge/steal/false": {
+          "n": 17,
+          "call": 15.5625,
+          "pass": 10.5
+        },
+        "challenge/exchange/false": {
+          "n": 7,
+          "call": 7,
+          "pass": 6.25
+        },
+        "block-challenge/assassinate/false": {
+          "n": 1,
+          "call": 1,
+          "pass": 1
+        },
+        "challenge/assassinate/false": {
+          "n": 1,
+          "call": 1,
+          "pass": 1
+        }
+      },
+      "decisions": {
+        "original": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.06076388888888889
+        },
+        "impossibility": {
+          "advantageOverPass": 0,
+          "advantage95": [
+            0,
+            0
+          ],
+          "regret": 0.06076388888888889
+        },
+        "prior-ev": {
+          "advantageOverPass": -0.11653645833333333,
+          "advantage95": [
+            -0.162109375,
+            -0.0685763888888889
+          ],
+          "regret": 0.1773003472222222
+        },
+        "bayes-ev": {
+          "advantageOverPass": -0.012803819444444444,
+          "advantage95": [
+            -0.028211805555555556,
+            -0.00021701388888888888
+          ],
+          "regret": 0.07356770833333333
+        },
+        "logistic": {
+          "advantageOverPass": -0.023003472222222224,
+          "advantage95": [
+            -0.041666666666666664,
+            -0.006944444444444444
+          ],
+          "regret": 0.0837673611111111
+        },
+        "action": {
+          "advantageOverPass": -0.004991319444444444,
+          "advantage95": [
+            -0.012369791666666666,
+            -0.00021701388888888888
+          ],
+          "regret": 0.06575520833333333
+        },
+        "quadratic": {
+          "advantageOverPass": -0.016710069444444444,
+          "advantage95": [
+            -0.042317708333333336,
+            0.006510416666666667
+          ],
+          "regret": 0.07747395833333333
+        },
+        "rate": {
+          "advantageOverPass": -0.029535590277777777,
+          "advantage95": [
+            -0.03530815972222221,
+            -0.023632812499999996
+          ],
+          "regret": 0.09029947916666664
+        }
+      }
+    }
+  }
+}
