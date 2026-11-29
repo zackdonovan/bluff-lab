@@ -25,3 +25,12 @@ test('warm starts record ancestor validation ranges for subsequent evaluation',a
  assert.deepEqual(second.model.validationLineage,[{seed:first.validation.seed,gamesPerOpponent:80}]);
  await assert.rejects(()=>evaluateLocal({model:second.model,seed:first.validation.seed,games:4}),/validation/);
 });
+
+test('warm-start regression screens use unused deal blocks when seed bands collide', async () => {
+ const first=await trainLocal({episodes:40,seed:101,initialPolicy:model});
+ const second=await trainLocal({episodes:40,seed:1_000_101,initialPolicy:first.model});
+ assert.equal(second.validation.seed,first.validation.seed+20);
+ for(const seed of [first.validation.seed,second.validation.seed]){
+  await assert.rejects(()=>evaluateLocal({model:second.model,seed,games:4}),/validation/);
+ }
+});

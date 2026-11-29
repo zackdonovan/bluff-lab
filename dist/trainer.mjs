@@ -80,8 +80,7 @@ export async function trainLocal({episodes=1000,seed=42,style='balanced',initial
  model.validationLineage=recordedValidation(initialPolicy);
  model.trainingLineage=[...(initialPolicy.trainingLineage??[]),initialPolicy.training].filter(Boolean).map(t=>({algorithm:t.algorithm,episodes:t.episodes,seed:t.seed}));
  model.training={algorithm:localAlgorithm,episodes,seed,style,objective:style==='balanced'?'final match result':`final match result plus ${style} action reward shaping`,opponents,history,initialWeights:[...initialPolicy.weights],ridge:500,regularization:'anchor to initial weights'};
- const validationSeed=validationStart(seed);
- excludeUsedSeeds(model,validationSeed,validationGames,false);
+ const validationSeed=freshValidationSeed(model,seed);
  const candidateEval=await runEvaluation({model,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
  if(candidateEval.cancelled)return {cancelled:true,completed:done,model:null,history};
  const startingEval=await runEvaluation({model:initialPolicy,seed:validationSeed,games:validationGames,opponents:['balanced','aggressive','skeptical'],shouldCancel});
@@ -96,16 +95,48 @@ export async function evaluateLocal(options){
  validatePolicy(model);
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('invalid evaluation seed');
  if(!Number.isInteger(games)||games<4||games>2000||games%4!==0)throw Error('evaluation matches must be a multiple of four, 4–2000');
- excludeUsedSeeds(model,seed,games,true);
+ excludeUsedSeeds(model,seed,games);
  for(const opponent of opponents){
-  if(opponent&&typeof opponent==='object'){validatePolicy(opponent);excludeUsedSeeds(opponent,seed,games,true);}
+  if(opponent&&typeof opponent==='object'){validatePolicy(opponent);excludeUsedSeeds(opponent,seed,games);}
  }
  return runEvaluation(options);
 }
-function excludeUsedSeeds(model,seed,games,includeValidation){
- const usedSeeds=new Set();for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){if(!Number.isInteger(t.seed)||!Number.isInteger(t.episodes))continue;if(t.algorithm===localAlgorithm){for(let i=0;i<t.episodes;i++)usedSeeds.add((t.seed+Math.imul(i,2654435761))>>>0);}else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)usedSeeds.add(t.seed+e*100000+i);}}
- if(includeValidation)for(const v of recordedValidation(model))for(let i=0;i<v.gamesPerOpponent/4;i++)usedSeeds.add((v.seed+i)>>>0);
- for(let i=0;i<games/4;i++)if(usedSeeds.has((seed+i)>>>0))throw Error('evaluation seed overlaps recorded training or validation; choose a different seed');
+function usedDealSeeds(model,includeValidation){
+ const used=new Set();
+ for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){
+  if(t.algorithm===localAlgorithm){
+   for(let i=0;i<t.episodes;i++)used.add((t.seed+Math.imul(i,2654435761))>>>0);
+  }else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){
+   for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)used.add((t.seed+e*100000+i)>>>0);
+  }
+ }
+ if(includeValidation){
+  for(const v of recordedValidation(model))for(let i=0;i<v.gamesPerOpponent/4;i++)used.add((v.seed+i)>>>0);
+ }
+ return used;
+}
+
+function overlaps(used,seed,games){
+ for(let i=0;i<games/4;i++)if(used.has((seed+i)>>>0))return true;
+ return false;
+}
+
+function excludeUsedSeeds(model,seed,games){
+ if(overlaps(usedDealSeeds(model,true),seed,games))throw Error('evaluation seed overlaps recorded training or validation; choose a different seed');
+}
+
+function freshValidationSeed(model,seed){
+ // Do not infer a screen from the current run until it has actually run.
+ const used=usedDealSeeds(model,false);
+ for(const screen of model.validationLineage){
+  for(let i=0;i<screen.gamesPerOpponent/4;i++)used.add((screen.seed+i)>>>0);
+ }
+ const start=validationStart(seed);
+ for(let offset=0;offset<=1_000_000;offset+=validationGames/4){
+  const candidate=start+offset;
+  if(!overlaps(used,candidate,validationGames))return candidate;
+ }
+ throw Error('could not find an unused validation seed block');
 }
 
 async function runEvaluation({model,seed=900000,games=200,opponents=['balanced','aggressive','skeptical','support-bluffer'],onProgress=()=>{},shouldCancel=()=>{}}){
