@@ -1,0 +1,30 @@
+{
+  "all": {
+    "n": 3480,
+    "delta": -460.375
+  },
+  "challenge/assassinate": {
+    "n": 487,
+    "delta": -61.375
+  },
+  "challenge/tax": {
+    "n": 1436,
+    "delta": -111.25
+  },
+  "challenge/steal": {
+    "n": 740,
+    "delta": -256
+  },
+  "challenge/exchange": {
+    "n": 355,
+    "delta": -39.5
+  },
+  "block-challenge/steal": {
+    "n": 321,
+    "delta": -16.125
+  },
+  "block-challenge/assassinate": {
+    "n": 141,
+    "delta": 23.875
+  }
+}
