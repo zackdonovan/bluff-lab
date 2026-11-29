@@ -1,0 +1,377 @@
+{
+  "blocks": {
+    "rules": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "bayes": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.987785016286645,
+        "correct_flip_rate": 0.6026058631921825
+      }
+    ],
+    "hazard": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9771986970684039,
+        "correct_flip_rate": 0.44462540716612375
+      }
+    ],
+    "static": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "history": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9690553545951843,
+        "correct_flip_rate": 0.43322475570032576
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9690553545951843,
+        "correct_flip_rate": 0.4234527687296417
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9723126888275146,
+        "correct_flip_rate": 0.4381107491856677
+      }
+    ],
+    "gru": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9820846915245056,
+        "correct_flip_rate": 0.5635179153094463
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9804560542106628,
+        "correct_flip_rate": 0.5570032573289903
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.975570023059845,
+        "correct_flip_rate": 0.6009771986970684
+      }
+    ],
+    "belief-gru": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9837133288383484,
+        "correct_flip_rate": 0.3469055374592834
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9788273572921753,
+        "correct_flip_rate": 0.48859934853420195
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9788273572921753,
+        "correct_flip_rate": 0.5130293159609121
+      }
+    ],
+    "attention": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9788273572921753,
+        "correct_flip_rate": 0.4576547231270358
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9771987199783325,
+        "correct_flip_rate": 0.44462540716612375
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9723126888275146,
+        "correct_flip_rate": 0.28338762214983715
+      }
+    ],
+    "belief-policy": [
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9804560542106628,
+        "correct_flip_rate": 0.2996742671009772
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9771987199783325,
+        "correct_flip_rate": 0.40553745928338764
+      },
+      {
+        "oracle_flip_tasks": 614,
+        "ordered_on_oracle_flip": 0.9820846915245056,
+        "correct_flip_rate": 0.2296416938110749
+      }
+    ]
+  },
+  "incidence": {
+    "rules": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "bayes": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9970457902511078,
+        "correct_flip_rate": 0.5036927621861153
+      }
+    ],
+    "hazard": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9748892171344166,
+        "correct_flip_rate": 0.36336779911373707
+      }
+    ],
+    "static": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "history": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9734120965003967,
+        "correct_flip_rate": 0.4017725258493353
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9719350337982178,
+        "correct_flip_rate": 0.39586410635155095
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9763663411140442,
+        "correct_flip_rate": 0.4091580502215657
+      }
+    ],
+    "gru": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9970458149909973,
+        "correct_flip_rate": 0.5864106351550961
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9881831407546997,
+        "correct_flip_rate": 0.5745937961595273
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9911373853683472,
+        "correct_flip_rate": 0.6277695716395865
+      }
+    ],
+    "belief-gru": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9940915703773499,
+        "correct_flip_rate": 0.31610044313146235
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9837518334388733,
+        "correct_flip_rate": 0.4815361890694239
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9911373853683472,
+        "correct_flip_rate": 0.45937961595273263
+      }
+    ],
+    "attention": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9822747707366943,
+        "correct_flip_rate": 0.4194977843426883
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.985228955745697,
+        "correct_flip_rate": 0.4239290989660266
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.985228955745697,
+        "correct_flip_rate": 0.27474150664697194
+      }
+    ],
+    "belief-policy": [
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9940915703773499,
+        "correct_flip_rate": 0.2968980797636632
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9940915703773499,
+        "correct_flip_rate": 0.4150664697193501
+      },
+      {
+        "oracle_flip_tasks": 677,
+        "ordered_on_oracle_flip": 0.9896602630615234,
+        "correct_flip_rate": 0.24076809453471196
+      }
+    ]
+  },
+  "nested": {
+    "rules": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "bayes": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.875,
+        "correct_flip_rate": 0.2791666666666667
+      }
+    ],
+    "hazard": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8458333333333333,
+        "correct_flip_rate": 0.21666666666666667
+      }
+    ],
+    "static": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.5,
+        "correct_flip_rate": 0.0
+      }
+    ],
+    "history": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8374999761581421,
+        "correct_flip_rate": 0.3
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8458333611488342,
+        "correct_flip_rate": 0.32083333333333336
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8374999761581421,
+        "correct_flip_rate": 0.30416666666666664
+      }
+    ],
+    "gru": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.9083333611488342,
+        "correct_flip_rate": 0.37916666666666665
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8916666507720947,
+        "correct_flip_rate": 0.3625
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8916666507720947,
+        "correct_flip_rate": 0.4041666666666667
+      }
+    ],
+    "belief-gru": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8916666507720947,
+        "correct_flip_rate": 0.20833333333333334
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8833333253860474,
+        "correct_flip_rate": 0.3125
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.887499988079071,
+        "correct_flip_rate": 0.25
+      }
+    ],
+    "attention": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8999999761581421,
+        "correct_flip_rate": 0.24583333333333332
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.887499988079071,
+        "correct_flip_rate": 0.26666666666666666
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8708333373069763,
+        "correct_flip_rate": 0.2
+      }
+    ],
+    "belief-policy": [
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8916666507720947,
+        "correct_flip_rate": 0.18333333333333332
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8791666626930237,
+        "correct_flip_rate": 0.17916666666666667
+      },
+      {
+        "oracle_flip_tasks": 240,
+        "ordered_on_oracle_flip": 0.8666666746139526,
+        "correct_flip_rate": 0.12916666666666668
+      }
+    ]
+  }
+}
