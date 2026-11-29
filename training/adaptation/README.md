@@ -43,6 +43,7 @@ for name in field generated followup; do
   gzip -dc "training/adaptation/results/$name.json.gz" | cmp "/tmp/bluff-adaptation/$name.json" -
 done
 
+node training/adaptation/contrasts.mjs | cmp training/adaptation/results/contrasts.json -
 (cd training/adaptation/results && sha256sum -c checksums.sha256)
 ```
 
