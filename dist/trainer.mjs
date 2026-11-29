@@ -5,6 +5,7 @@ export const TRAINING_STYLES=['balanced','pressure','skeptical'];
 const localAlgorithm='local damped ridge Monte Carlo policy iteration';
 const validationStart=seed=>(1600000000+(seed%1000000))>>>0;
 const validationGames=80;
+const localDealSeed=(seed,index)=>(seed+Math.imul(index,2654435761))>>>0;
 function recordedValidation(model){
  const lineage=[...(model.validationLineage??[]),model.validation].filter(Boolean);
  // Legacy local descendants stored training metadata but dropped validation.
@@ -66,12 +67,16 @@ const yieldNow=()=>new Promise(r=>setTimeout(r,0));
 function validateRun(episodes,seed){if(!Number.isInteger(episodes)||episodes<40||episodes>20000||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('use 40–20000 matches and an unsigned 32-bit seed');}
 export async function trainLocal({episodes=1000,seed=42,style='balanced',initialPolicy,onProgress=()=>{},shouldCancel=()=>false}){
  validateRun(episodes,seed);validatePolicy(initialPolicy);if(!TRAINING_STYLES.includes(style))throw Error('unknown objective');
+ const inheritedScreens=validationDealSeeds(initialPolicy);
+ for(let i=0;i<episodes;i++){
+  if(inheritedScreens.has(localDealSeed(seed,i)))throw Error('training seed overlaps inherited validation; choose a different seed');
+ }
  let model=structuredClone(initialPolicy),done=0;const history=[],opponents=['random','balanced','aggressive','skeptical','mixed'];
  while(done<episodes){
   const n=Math.min(100,episodes-done),a=Array.from({length:12},(_,i)=>Array.from({length:12},(_,j)=>i===j?500:0)),b=initialPolicy.weights.map(w=>500*w);let wins=0;
   for(let k=0;k<n;k++){
    if(shouldCancel())return {cancelled:true,completed:done+k,model:null,history};
-   const i=done+k,result=simulateMatch({seed:(seed+Math.imul(i,2654435761))>>>0,focal:i%2,starter:Math.floor(i/2)%2,model,opponent:opponents[Math.floor(i/4)%opponents.length],epsilon:.1+.25*(1-done/episodes),collect:true});wins+=+result.win;
+   const i=done+k,result=simulateMatch({seed:localDealSeed(seed,i),focal:i%2,starter:Math.floor(i/2)%2,model,opponent:opponents[Math.floor(i/4)%opponents.length],epsilon:.1+.25*(1-done/episodes),collect:true});wins+=+result.win;
    for(const x of result.path){const bonus=style==='pressure'?.15*x[5]*(1-x[2]):style==='skeptical'?.08*x[1]:0;const y=result.reward+bonus;for(let i=0;i<12;i++){b[i]+=x[i]*y;for(let j=0;j<12;j++)a[i][j]+=x[i]*x[j];}}
    if(k%10===9)await yieldNow();
   }
@@ -101,18 +106,21 @@ export async function evaluateLocal(options){
  }
  return runEvaluation(options);
 }
+function validationDealSeeds(model){
+ const used=new Set();
+ for(const v of recordedValidation(model))for(let i=0;i<v.gamesPerOpponent/4;i++)used.add((v.seed+i)>>>0);
+ return used;
+}
 function usedDealSeeds(model,includeValidation){
  const used=new Set();
  for(const t of [...(model.trainingLineage??[]),model.training].filter(Boolean)){
   if(t.algorithm===localAlgorithm){
-   for(let i=0;i<t.episodes;i++)used.add((t.seed+Math.imul(i,2654435761))>>>0);
+   for(let i=0;i<t.episodes;i++)used.add(localDealSeed(t.seed,i));
   }else if(t.algorithm==='damped ridge Monte Carlo policy iteration'){
    for(let e=0;e<12;e++)for(let i=0;i<Math.floor(t.episodes/12)+(e<t.episodes%12);i++)used.add((t.seed+e*100000+i)>>>0);
   }
  }
- if(includeValidation){
-  for(const v of recordedValidation(model))for(let i=0;i<v.gamesPerOpponent/4;i++)used.add((v.seed+i)>>>0);
- }
+ if(includeValidation)for(const seed of validationDealSeeds(model))used.add(seed);
  return used;
 }
 
