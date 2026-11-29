@@ -34,3 +34,9 @@ test('warm-start regression screens use unused deal blocks when seed bands colli
   await assert.rejects(()=>evaluateLocal({model:second.model,seed,games:4}),/validation/);
  }
 });
+
+test('warm starts cannot train on an inherited evaluation deal later in the training sequence',async()=>{
+ const ensemble=JSON.parse(readFileSync(new URL('../dist/policy-v2.json',import.meta.url)));
+ const seed=(1600000100-Math.imul(23,2654435761))>>>0;
+ await assert.rejects(()=>trainLocal({episodes:40,seed,initialPolicy:ensemble}),/inherited validation/);
+});
